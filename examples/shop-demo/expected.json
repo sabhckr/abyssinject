@@ -1,0 +1,17 @@
+{
+  "comment": "Stable facts the shop-demo walkthrough must produce (checked by tests/integration/test_examples.py). IDs and timestamps differ per workspace and are not listed.",
+  "observations": 82,
+  "endpoints": 8,
+  "analysed_in_scope": 78,
+  "source_findings": [
+    {"location": "shop/db.py:7", "function": "search_products", "classification": "UNSANITIZED_FLOW"},
+    {"location": "shop/db.py:14", "function": "product_by_id", "classification": "NO_PATH_FOUND"},
+    {"location": "shop/db.py:21", "function": "list_orders", "classification": "UNSANITIZED_FLOW"}
+  ],
+  "anomalies": [
+    {"type": "database_error_fragment", "parameter": "query:q", "classification": "CANDIDATE"}
+  ],
+  "correlated": ["shop/db.py:7", "database_error_fragment"],
+  "open_findings": 3,
+  "redacted_placeholders": ["demo-session-placeholder-0000", "placeholder-not-a-real-password"]
+}

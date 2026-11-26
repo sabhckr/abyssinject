@@ -1,0 +1,1 @@
+"""``abyss`` command-line interface."""

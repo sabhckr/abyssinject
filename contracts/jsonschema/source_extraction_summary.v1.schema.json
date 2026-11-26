@@ -1,0 +1,30 @@
+{
+  "$id": "https://abyssinject.local/contracts/source_extraction_summary.v1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "contract": {
+      "const": "abyss.source_extraction_summary/v1",
+      "default": "abyss.source_extraction_summary/v1",
+      "title": "Contract",
+      "type": "string"
+    },
+    "files": {
+      "minimum": 0,
+      "title": "Files",
+      "type": "integer"
+    },
+    "statuses": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "title": "Statuses",
+      "type": "object"
+    }
+  },
+  "required": [
+    "files"
+  ],
+  "title": "SourceExtractionSummary",
+  "type": "object"
+}

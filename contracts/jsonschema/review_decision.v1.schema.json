@@ -1,0 +1,135 @@
+{
+  "$defs": {
+    "ActorKind": {
+      "enum": [
+        "human",
+        "system",
+        "ai"
+      ],
+      "title": "ActorKind",
+      "type": "string"
+    },
+    "EvidenceRef": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_id": {
+          "pattern": "^art_[0-9a-f]{26}$",
+          "title": "Artifact Id",
+          "type": "string"
+        },
+        "locator": {
+          "description": "Position inside the artifact",
+          "maxLength": 512,
+          "minLength": 1,
+          "title": "Locator",
+          "type": "string"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "artifact_id",
+        "sha256",
+        "locator"
+      ],
+      "title": "EvidenceRef",
+      "type": "object"
+    },
+    "ReviewStatus": {
+      "enum": [
+        "UNREVIEWED",
+        "IN_REVIEW",
+        "NEEDS_INFORMATION",
+        "CONFIRMED",
+        "REJECTED"
+      ],
+      "title": "ReviewStatus",
+      "type": "string"
+    }
+  },
+  "$id": "https://abyssinject.local/contracts/review_decision.v1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "classification": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Classification"
+    },
+    "contract": {
+      "const": "abyss.review_decision/v1",
+      "default": "abyss.review_decision/v1",
+      "title": "Contract",
+      "type": "string"
+    },
+    "decided_at": {
+      "format": "date-time",
+      "title": "Decided At",
+      "type": "string"
+    },
+    "evidence": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/EvidenceRef"
+      },
+      "title": "Evidence",
+      "type": "array"
+    },
+    "finding_id": {
+      "maxLength": 64,
+      "minLength": 1,
+      "title": "Finding Id",
+      "type": "string"
+    },
+    "rationale": {
+      "default": "",
+      "maxLength": 10000,
+      "title": "Rationale",
+      "type": "string"
+    },
+    "reviewer": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Reviewer",
+      "type": "string"
+    },
+    "reviewer_kind": {
+      "$ref": "#/$defs/ActorKind"
+    },
+    "status": {
+      "$ref": "#/$defs/ReviewStatus"
+    }
+  },
+  "required": [
+    "finding_id",
+    "reviewer",
+    "reviewer_kind",
+    "status",
+    "decided_at"
+  ],
+  "title": "ReviewDecision",
+  "type": "object"
+}

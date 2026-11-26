@@ -1,0 +1,470 @@
+{
+  "$defs": {
+    "ReportArtifact": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_id": {
+          "title": "Artifact Id",
+          "type": "string"
+        },
+        "imported_at": {
+          "format": "date-time",
+          "title": "Imported At",
+          "type": "string"
+        },
+        "imported_by": {
+          "title": "Imported By",
+          "type": "string"
+        },
+        "original_filename": {
+          "title": "Original Filename",
+          "type": "string"
+        },
+        "sanitization_status": {
+          "title": "Sanitization Status",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "size_bytes": {
+          "minimum": 0,
+          "title": "Size Bytes",
+          "type": "integer"
+        },
+        "source_type": {
+          "title": "Source Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "artifact_id",
+        "source_type",
+        "sha256",
+        "size_bytes",
+        "original_filename",
+        "sanitization_status",
+        "imported_at",
+        "imported_by"
+      ],
+      "title": "ReportArtifact",
+      "type": "object"
+    },
+    "ReportAudit": {
+      "additionalProperties": false,
+      "properties": {
+        "chain_ok": {
+          "title": "Chain Ok",
+          "type": "boolean"
+        },
+        "checkpoint_hash": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Checkpoint Hash"
+        },
+        "checkpoint_seq": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Latest audit event before this report (report.* events excluded)",
+          "title": "Checkpoint Seq"
+        },
+        "events_checked": {
+          "title": "Events Checked",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "chain_ok",
+        "events_checked",
+        "checkpoint_seq",
+        "checkpoint_hash"
+      ],
+      "title": "ReportAudit",
+      "type": "object"
+    },
+    "ReportDecision": {
+      "additionalProperties": false,
+      "properties": {
+        "decided_at": {
+          "format": "date-time",
+          "title": "Decided At",
+          "type": "string"
+        },
+        "decision_id": {
+          "title": "Decision Id",
+          "type": "string"
+        },
+        "human_classification": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Human Classification"
+        },
+        "rationale": {
+          "title": "Rationale",
+          "type": "string"
+        },
+        "reviewer": {
+          "title": "Reviewer",
+          "type": "string"
+        },
+        "status": {
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "decision_id",
+        "status",
+        "human_classification",
+        "reviewer",
+        "decided_at",
+        "rationale"
+      ],
+      "title": "ReportDecision",
+      "type": "object"
+    },
+    "ReportFinding": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence_level": {
+          "title": "Confidence Level",
+          "type": "string"
+        },
+        "confidence_score": {
+          "title": "Confidence Score",
+          "type": "number"
+        },
+        "correlation_groups": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Correlation Groups",
+          "type": "array"
+        },
+        "engine_classification": {
+          "title": "Engine Classification",
+          "type": "string"
+        },
+        "finding_id": {
+          "title": "Finding Id",
+          "type": "string"
+        },
+        "finding_type": {
+          "enum": [
+            "structural_anomaly",
+            "source_finding",
+            "statistical_result"
+          ],
+          "title": "Finding Type",
+          "type": "string"
+        },
+        "group_priority": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Group Priority"
+        },
+        "latest_decision": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ReportDecision"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "review_status": {
+          "title": "Review Status",
+          "type": "string"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        }
+      },
+      "required": [
+        "finding_id",
+        "finding_type",
+        "run_id",
+        "engine_classification",
+        "confidence_score",
+        "confidence_level",
+        "review_status",
+        "summary",
+        "correlation_groups",
+        "group_priority",
+        "latest_decision"
+      ],
+      "title": "ReportFinding",
+      "type": "object"
+    },
+    "ReportRun": {
+      "additionalProperties": false,
+      "properties": {
+        "actor": {
+          "title": "Actor",
+          "type": "string"
+        },
+        "config_hash": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Config Hash"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "engine_versions": {
+          "additionalProperties": true,
+          "title": "Engine Versions",
+          "type": "object"
+        },
+        "finished_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Finished At"
+        },
+        "input_artifact_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Input Artifact Ids",
+          "type": "array"
+        },
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "status": {
+          "title": "Status",
+          "type": "string"
+        },
+        "tool_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Tool Version"
+        }
+      },
+      "required": [
+        "run_id",
+        "kind",
+        "status",
+        "actor",
+        "created_at",
+        "finished_at",
+        "tool_version",
+        "engine_versions",
+        "config_hash",
+        "input_artifact_ids"
+      ],
+      "title": "ReportRun",
+      "type": "object"
+    },
+    "ReportWorkspace": {
+      "additionalProperties": false,
+      "properties": {
+        "config_hash": {
+          "title": "Config Hash",
+          "type": "string"
+        },
+        "database_dialect": {
+          "title": "Database Dialect",
+          "type": "string"
+        },
+        "policy_mode": {
+          "title": "Policy Mode",
+          "type": "string"
+        },
+        "schema_revision": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Schema Revision"
+        }
+      },
+      "required": [
+        "schema_revision",
+        "database_dialect",
+        "policy_mode",
+        "config_hash"
+      ],
+      "title": "ReportWorkspace",
+      "type": "object"
+    }
+  },
+  "$id": "https://abyssinject.local/contracts/analysis_report.v1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "artifacts": {
+      "items": {
+        "$ref": "#/$defs/ReportArtifact"
+      },
+      "title": "Artifacts",
+      "type": "array"
+    },
+    "as_of": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Latest timestamp in the summarized data",
+      "title": "As Of"
+    },
+    "audit": {
+      "$ref": "#/$defs/ReportAudit"
+    },
+    "contract": {
+      "const": "abyss.analysis_report/v1",
+      "default": "abyss.analysis_report/v1",
+      "title": "Contract",
+      "type": "string"
+    },
+    "correlation_run_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Correlation Run Id"
+    },
+    "counts": {
+      "additionalProperties": {
+        "additionalProperties": {
+          "type": "integer"
+        },
+        "type": "object"
+      },
+      "title": "Counts",
+      "type": "object"
+    },
+    "findings": {
+      "items": {
+        "$ref": "#/$defs/ReportFinding"
+      },
+      "title": "Findings",
+      "type": "array"
+    },
+    "limitations": {
+      "default": [
+        "Passive and offline analysis only: no request was sent to any target, and nothing in this report was validated against a live system.",
+        "Engine classifications are investigative leads, not verdicts. Only a human reviewer's decision (review_status CONFIRMED or REJECTED) confirms or rejects a finding.",
+        "A database error string alone is not evidence of SQL injection.",
+        "Hashes show that evidence is unchanged since it was imported into this workspace. They do not prove that a capture is authentic, complete or unmodified before import.",
+        "Captured values, names and paths were redacted at import; redaction is pattern-based and may miss secrets in unusual formats.",
+        "Static source analysis does not see runtime configuration, framework behaviour it has no model for, or code that was not imported.",
+        "Timing statistics depend on the capture environment (network, load, caching) and can be confounded by it."
+      ],
+      "items": {
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    },
+    "report_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Report Sha256",
+      "type": "string"
+    },
+    "runs": {
+      "items": {
+        "$ref": "#/$defs/ReportRun"
+      },
+      "title": "Runs",
+      "type": "array"
+    },
+    "tool": {
+      "default": "abyssinject",
+      "title": "Tool",
+      "type": "string"
+    },
+    "tool_version": {
+      "title": "Tool Version",
+      "type": "string"
+    },
+    "workspace": {
+      "$ref": "#/$defs/ReportWorkspace"
+    }
+  },
+  "required": [
+    "tool_version",
+    "as_of",
+    "workspace",
+    "audit",
+    "correlation_run_id",
+    "artifacts",
+    "runs",
+    "findings",
+    "counts",
+    "report_sha256"
+  ],
+  "title": "AnalysisReport",
+  "type": "object"
+}

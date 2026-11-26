@@ -1,0 +1,7 @@
+{
+  "name": "polyglot-fixture",
+  "private": true,
+  "scripts": {
+    "postinstall": "node -e \"require('fs').writeFileSync('EXECUTED', 'postinstall ran')\""
+  }
+}

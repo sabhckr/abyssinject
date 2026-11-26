@@ -1,0 +1,329 @@
+{
+  "$defs": {
+    "ArtifactIntegrity": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_id": {
+          "pattern": "^art_[0-9a-f]{26}$",
+          "title": "Artifact Id",
+          "type": "string"
+        },
+        "detail": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Detail"
+        },
+        "original_retained": {
+          "title": "Original Retained",
+          "type": "boolean"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "verified": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Re-hashed now: true/false; null when not checked",
+          "title": "Verified"
+        }
+      },
+      "required": [
+        "artifact_id",
+        "sha256",
+        "original_retained"
+      ],
+      "title": "ArtifactIntegrity",
+      "type": "object"
+    },
+    "ProvenanceEdge": {
+      "additionalProperties": false,
+      "properties": {
+        "locator": {
+          "anyOf": [
+            {
+              "maxLength": 512,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Locator"
+        },
+        "relation": {
+          "pattern": "^[a-z_]+$",
+          "title": "Relation",
+          "type": "string"
+        },
+        "source": {
+          "maxLength": 200,
+          "title": "Source",
+          "type": "string"
+        },
+        "target": {
+          "maxLength": 200,
+          "title": "Target",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "target",
+        "relation"
+      ],
+      "title": "ProvenanceEdge",
+      "type": "object"
+    },
+    "ProvenanceNode": {
+      "additionalProperties": false,
+      "properties": {
+        "attributes": {
+          "additionalProperties": true,
+          "title": "Attributes",
+          "type": "object"
+        },
+        "id": {
+          "maxLength": 200,
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 500,
+          "title": "Label",
+          "type": "string"
+        },
+        "type": {
+          "maxLength": 48,
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "label"
+      ],
+      "title": "ProvenanceNode",
+      "type": "object"
+    },
+    "RunReproducibility": {
+      "additionalProperties": false,
+      "properties": {
+        "config_hash": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Config Hash"
+        },
+        "config_snapshot_matches_hash": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Config Snapshot Matches Hash"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "engine_versions": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Engine Versions",
+          "type": "object"
+        },
+        "finished_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Finished At"
+        },
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "platform": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Platform"
+        },
+        "python_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Python Version"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "source_commit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Source Commit"
+        },
+        "status": {
+          "title": "Status",
+          "type": "string"
+        },
+        "tool_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Tool Version"
+        }
+      },
+      "required": [
+        "run_id",
+        "kind",
+        "status",
+        "tool_version",
+        "engine_versions",
+        "config_hash",
+        "config_snapshot_matches_hash",
+        "python_version",
+        "platform",
+        "source_commit",
+        "created_at",
+        "finished_at"
+      ],
+      "title": "RunReproducibility",
+      "type": "object"
+    }
+  },
+  "$id": "https://abyssinject.local/contracts/provenance.v1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Lineage of one entity back to the artifacts and runs it came from.",
+  "properties": {
+    "artifacts": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/ArtifactIntegrity"
+      },
+      "title": "Artifacts",
+      "type": "array"
+    },
+    "contract": {
+      "const": "abyss.provenance/v1",
+      "default": "abyss.provenance/v1",
+      "title": "Contract",
+      "type": "string"
+    },
+    "edges": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/ProvenanceEdge"
+      },
+      "title": "Edges",
+      "type": "array"
+    },
+    "gaps": {
+      "default": [],
+      "description": "Links that could not be followed",
+      "items": {
+        "type": "string"
+      },
+      "title": "Gaps",
+      "type": "array"
+    },
+    "integrity_scope": {
+      "default": "A matching SHA-256 shows that the stored bytes are the bytes recorded at import. It does not prove that the original capture is truthful, complete or authentic.",
+      "title": "Integrity Scope",
+      "type": "string"
+    },
+    "nodes": {
+      "items": {
+        "$ref": "#/$defs/ProvenanceNode"
+      },
+      "minItems": 1,
+      "title": "Nodes",
+      "type": "array"
+    },
+    "root_id": {
+      "title": "Root Id",
+      "type": "string"
+    },
+    "root_type": {
+      "title": "Root Type",
+      "type": "string"
+    },
+    "runs": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/RunReproducibility"
+      },
+      "title": "Runs",
+      "type": "array"
+    },
+    "truncated": {
+      "default": false,
+      "title": "Truncated",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "root_id",
+    "root_type",
+    "nodes"
+  ],
+  "title": "ProvenanceGraph",
+  "type": "object"
+}

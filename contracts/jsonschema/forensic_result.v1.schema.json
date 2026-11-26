@@ -1,0 +1,543 @@
+{
+  "$defs": {
+    "Confidence": {
+      "additionalProperties": false,
+      "description": "Explainable confidence: a clamped sum of named, weighted factors.",
+      "properties": {
+        "factors": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ConfidenceFactor"
+          },
+          "title": "Factors",
+          "type": "array"
+        },
+        "level": {
+          "$ref": "#/$defs/ConfidenceLevel"
+        },
+        "score": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Score",
+          "type": "number"
+        }
+      },
+      "required": [
+        "score",
+        "level"
+      ],
+      "title": "Confidence",
+      "type": "object"
+    },
+    "ConfidenceFactor": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "rationale": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        },
+        "weight": {
+          "maximum": 1.0,
+          "minimum": -1.0,
+          "title": "Weight",
+          "type": "number"
+        }
+      },
+      "required": [
+        "name",
+        "weight",
+        "rationale"
+      ],
+      "title": "ConfidenceFactor",
+      "type": "object"
+    },
+    "ConfidenceInterval": {
+      "additionalProperties": false,
+      "properties": {
+        "high": {
+          "title": "High",
+          "type": "number"
+        },
+        "iterations": {
+          "minimum": 1,
+          "title": "Iterations",
+          "type": "integer"
+        },
+        "level": {
+          "exclusiveMaximum": 1.0,
+          "exclusiveMinimum": 0.0,
+          "title": "Level",
+          "type": "number"
+        },
+        "low": {
+          "title": "Low",
+          "type": "number"
+        },
+        "method": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Method",
+          "type": "string"
+        },
+        "statistic": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Statistic",
+          "type": "string"
+        }
+      },
+      "required": [
+        "statistic",
+        "low",
+        "high",
+        "level",
+        "iterations",
+        "method"
+      ],
+      "title": "ConfidenceInterval",
+      "type": "object"
+    },
+    "ConfidenceLevel": {
+      "enum": [
+        "LOW",
+        "MEDIUM",
+        "HIGH"
+      ],
+      "title": "ConfidenceLevel",
+      "type": "string"
+    },
+    "ConfounderAssessment": {
+      "additionalProperties": false,
+      "properties": {
+        "detail": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Detail",
+          "type": "string"
+        },
+        "metrics": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Metrics",
+          "type": "object"
+        },
+        "name": {
+          "enum": [
+            "network_setup",
+            "client_delay",
+            "connection_reuse",
+            "cache",
+            "server_load",
+            "concurrency",
+            "routing",
+            "capture_source",
+            "response_size",
+            "status",
+            "time_window",
+            "endpoint_variation"
+          ],
+          "title": "Name",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/ConfounderStatus"
+        }
+      },
+      "required": [
+        "name",
+        "status",
+        "detail"
+      ],
+      "title": "ConfounderAssessment",
+      "type": "object"
+    },
+    "ConfounderStatus": {
+      "enum": [
+        "absent",
+        "possible",
+        "present",
+        "not_observable",
+        "not_applicable"
+      ],
+      "title": "ConfounderStatus",
+      "type": "string"
+    },
+    "EngineInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "config_hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Config Hash",
+          "type": "string"
+        },
+        "name": {
+          "pattern": "^[a-z][a-z0-9_]{1,63}$",
+          "title": "Name",
+          "type": "string"
+        },
+        "version": {
+          "maxLength": 32,
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "version",
+        "config_hash"
+      ],
+      "title": "EngineInfo",
+      "type": "object"
+    },
+    "EvidenceRef": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_id": {
+          "pattern": "^art_[0-9a-f]{26}$",
+          "title": "Artifact Id",
+          "type": "string"
+        },
+        "locator": {
+          "description": "Position inside the artifact",
+          "maxLength": 512,
+          "minLength": 1,
+          "title": "Locator",
+          "type": "string"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "artifact_id",
+        "sha256",
+        "locator"
+      ],
+      "title": "EvidenceRef",
+      "type": "object"
+    },
+    "ForensicClassification": {
+      "enum": [
+        "INSUFFICIENT_DATA",
+        "NO_SIGNAL",
+        "WEAK_SIGNAL",
+        "STATISTICAL_SIGNAL",
+        "CONFOUNDED"
+      ],
+      "title": "ForensicClassification",
+      "type": "string"
+    },
+    "ForensicTestKind": {
+      "enum": [
+        "group_comparison",
+        "correlation",
+        "change_point",
+        "periodicity"
+      ],
+      "title": "ForensicTestKind",
+      "type": "string"
+    },
+    "SampleAssessment": {
+      "additionalProperties": false,
+      "properties": {
+        "groups": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Groups",
+          "type": "object"
+        },
+        "n": {
+          "minimum": 0,
+          "title": "N",
+          "type": "integer"
+        },
+        "reasons": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Reasons",
+          "type": "array"
+        },
+        "required": {
+          "minimum": 0,
+          "title": "Required",
+          "type": "integer"
+        },
+        "required_per_group": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Required Per Group"
+        },
+        "sufficient": {
+          "title": "Sufficient",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "n",
+        "required",
+        "sufficient"
+      ],
+      "title": "SampleAssessment",
+      "type": "object"
+    }
+  },
+  "$id": "https://abyssinject.local/contracts/forensic_result.v1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "alternative_explanations": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Alternative Explanations",
+      "type": "array"
+    },
+    "assumptions": {
+      "additionalProperties": {
+        "type": "boolean"
+      },
+      "title": "Assumptions",
+      "type": "object"
+    },
+    "classification": {
+      "$ref": "#/$defs/ForensicClassification"
+    },
+    "confidence": {
+      "$ref": "#/$defs/Confidence"
+    },
+    "confidence_interval": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ConfidenceInterval"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "confounders": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/ConfounderAssessment"
+      },
+      "title": "Confounders",
+      "type": "array"
+    },
+    "contract": {
+      "const": "abyss.forensic_result/v1",
+      "default": "abyss.forensic_result/v1",
+      "title": "Contract",
+      "type": "string"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "description": {
+      "maxLength": 2000,
+      "minLength": 1,
+      "title": "Description",
+      "type": "string"
+    },
+    "endpoint_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Endpoint Id"
+    },
+    "engine": {
+      "$ref": "#/$defs/EngineInfo"
+    },
+    "estimates": {
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "title": "Estimates",
+      "type": "object"
+    },
+    "evidence": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/EvidenceRef"
+      },
+      "title": "Evidence",
+      "type": "array"
+    },
+    "factor": {
+      "maxLength": 512,
+      "minLength": 1,
+      "title": "Factor",
+      "type": "string"
+    },
+    "host": {
+      "maxLength": 255,
+      "minLength": 1,
+      "title": "Host",
+      "type": "string"
+    },
+    "kind": {
+      "$ref": "#/$defs/ForensicTestKind"
+    },
+    "limitations": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Limitations",
+      "type": "array"
+    },
+    "metric": {
+      "enum": [
+        "wait",
+        "total"
+      ],
+      "title": "Metric",
+      "type": "string"
+    },
+    "note": {
+      "default": "A timing correlation is not proof of SQL execution or blind SQL injection. Only a human reviewer may confirm a finding.",
+      "title": "Note",
+      "type": "string"
+    },
+    "p_value": {
+      "anyOf": [
+        {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "P Value"
+    },
+    "q_value": {
+      "anyOf": [
+        {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Q Value"
+    },
+    "result_id": {
+      "pattern": "^fres_[0-9a-f]{26}$",
+      "title": "Result Id",
+      "type": "string"
+    },
+    "run_id": {
+      "title": "Run Id",
+      "type": "string"
+    },
+    "sample": {
+      "$ref": "#/$defs/SampleAssessment"
+    },
+    "scope": {
+      "enum": [
+        "endpoint",
+        "host"
+      ],
+      "title": "Scope",
+      "type": "string"
+    },
+    "significance_reported": {
+      "title": "Significance Reported",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "result_id",
+    "run_id",
+    "engine",
+    "scope",
+    "host",
+    "kind",
+    "factor",
+    "metric",
+    "classification",
+    "description",
+    "sample",
+    "significance_reported",
+    "confidence",
+    "alternative_explanations",
+    "limitations",
+    "created_at"
+  ],
+  "title": "StatisticalResultDocument",
+  "type": "object"
+}

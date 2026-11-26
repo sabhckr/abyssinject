@@ -1,0 +1,189 @@
+{
+ "_comment": "Hand-reviewed taint verdicts for tests/fixtures/source/taint. Per sink: classification, SQL context and call depth of the most severe path (null when there is none), and the sanitizers on that path. Written from the source before comparing with engine output.",
+ "sinks": {
+  "py/repo.py:4": {
+   "classification": "UNSANITIZED_FLOW",
+   "context": "quoted_string",
+   "call_depth": 1,
+   "sanitizers": [],
+   "why": "request data from handlers.search reaches find_by_name (cross-file call)"
+  },
+  "py/repo.py:10": {
+   "classification": "MITIGATED_FLOW",
+   "context": "numeric",
+   "call_depth": 1,
+   "sanitizers": [
+    "python.cast.number"
+   ],
+   "why": "int() in the callee, value lands after id ="
+  },
+  "py/repo.py:15": {
+   "classification": "NO_PATH_FOUND",
+   "context": null,
+   "call_depth": null,
+   "sanitizers": [],
+   "why": "the only caller passes a constant table name"
+  },
+  "py/repo.py:20": {
+   "classification": "INCONCLUSIVE",
+   "context": "identifier",
+   "call_depth": 0,
+   "sanitizers": [],
+   "why": "parameter of a function nothing calls"
+  },
+  "py/handlers.py:20": {
+   "classification": "UNSANITIZED_FLOW",
+   "context": "numeric",
+   "call_depth": 0,
+   "sanitizers": [],
+   "why": "int() only on one branch"
+  },
+  "py/handlers.py:28": {
+   "classification": "UNSANITIZED_FLOW",
+   "context": "quoted_string",
+   "call_depth": 0,
+   "sanitizers": [],
+   "why": "list builder joined into the query"
+  },
+  "py/handlers.py:29": {
+   "classification": "NO_PATH_FOUND",
+   "context": null,
+   "call_depth": null,
+   "sanitizers": [],
+   "why": "bound parameter"
+  },
+  "js/service.js:6": {
+   "classification": "UNSANITIZED_FLOW",
+   "context": "quoted_string",
+   "call_depth": 1,
+   "sanitizers": [],
+   "why": "callback passes req.query.name to findUser"
+  },
+  "js/service.js:11": {
+   "classification": "MITIGATED_FLOW",
+   "context": "numeric",
+   "call_depth": 1,
+   "sanitizers": [
+    "js.cast.number"
+   ],
+   "why": "parseInt(id, 10) in the callee"
+  },
+  "js/service.js:18": {
+   "classification": "NO_PATH_FOUND",
+   "context": null,
+   "call_depth": null,
+   "sanitizers": [],
+   "why": "placeholder with a values array"
+  },
+  "js/service.js:20": {
+   "classification": "UNSANITIZED_FLOW",
+   "context": "identifier",
+   "call_depth": 0,
+   "sanitizers": [
+    "js.escape.sql"
+   ],
+   "why": "string escaping is not effective after ORDER BY"
+  },
+  "php/repo.php:3": {
+   "classification": "UNSANITIZED_FLOW",
+   "context": "quoted_string",
+   "call_depth": 1,
+   "sanitizers": [],
+   "why": "$_GET passed to find_item"
+  },
+  "php/repo.php:8": {
+   "classification": "MITIGATED_FLOW",
+   "context": "quoted_string",
+   "call_depth": 1,
+   "sanitizers": [
+    "php.escape.string"
+   ],
+   "why": "escaping the value argument, not the connection"
+  },
+  "php/repo.php:18": {
+   "classification": "UNSANITIZED_FLOW",
+   "context": "numeric",
+   "call_depth": 0,
+   "sanitizers": [],
+   "why": "is_numeric only guards the other branch"
+  },
+  "php/repo.php:19": {
+   "classification": "MITIGATED_FLOW",
+   "context": "numeric",
+   "call_depth": 0,
+   "sanitizers": [
+    "php.cast.number"
+   ],
+   "why": "intval()"
+  },
+  "java/com/shop/Repo.java:19": {
+   "classification": "UNSANITIZED_FLOW",
+   "context": "quoted_string",
+   "call_depth": 0,
+   "sanitizers": [],
+   "why": "StringBuilder appends request data inside quotes"
+  },
+  "java/com/shop/Repo.java:24": {
+   "classification": "UNSANITIZED_FLOW",
+   "context": "quoted_string",
+   "call_depth": 1,
+   "sanitizers": [],
+   "why": "this.byName(name)"
+  },
+  "java/com/shop/Repo.java:29": {
+   "classification": "MITIGATED_FLOW",
+   "context": "numeric",
+   "call_depth": 1,
+   "sanitizers": [
+    "java.cast.number"
+   ],
+   "why": "Integer.parseInt at the call site"
+  },
+  "go/handlers.go:14": {
+   "classification": "UNSANITIZED_FLOW",
+   "context": "quoted_string",
+   "call_depth": 1,
+   "sanitizers": [],
+   "why": "h.lookup(name)"
+  },
+  "go/handlers.go:22": {
+   "classification": "MITIGATED_FLOW",
+   "context": "numeric",
+   "call_depth": 1,
+   "sanitizers": [
+    "go.cast.number"
+   ],
+   "why": "strconv.Atoi in the callee"
+  },
+  "go/handlers.go:29": {
+   "classification": "NO_PATH_FOUND",
+   "context": null,
+   "call_depth": null,
+   "sanitizers": [],
+   "why": "$1 placeholder"
+  },
+  "cs/ItemsRepo.cs:14": {
+   "classification": "NO_PATH_FOUND",
+   "context": null,
+   "call_depth": null,
+   "sanitizers": [],
+   "why": "@name parameter"
+  },
+  "cs/ItemsRepo.cs:21": {
+   "classification": "UNSANITIZED_FLOW",
+   "context": "quoted_string",
+   "call_depth": 1,
+   "sanitizers": [],
+   "why": "[FromQuery] name interpolated in Lookup"
+  },
+  "cs/ItemsRepo.cs:27": {
+   "classification": "MITIGATED_FLOW",
+   "context": "numeric",
+   "call_depth": 1,
+   "sanitizers": [
+    "csharp.cast.number"
+   ],
+   "why": "int.Parse at the call site"
+  }
+ }
+}

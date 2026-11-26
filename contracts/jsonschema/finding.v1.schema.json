@@ -1,0 +1,245 @@
+{
+  "$defs": {
+    "Confidence": {
+      "additionalProperties": false,
+      "description": "Explainable confidence: a clamped sum of named, weighted factors.",
+      "properties": {
+        "factors": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ConfidenceFactor"
+          },
+          "title": "Factors",
+          "type": "array"
+        },
+        "level": {
+          "$ref": "#/$defs/ConfidenceLevel"
+        },
+        "score": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Score",
+          "type": "number"
+        }
+      },
+      "required": [
+        "score",
+        "level"
+      ],
+      "title": "Confidence",
+      "type": "object"
+    },
+    "ConfidenceFactor": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "rationale": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        },
+        "weight": {
+          "maximum": 1.0,
+          "minimum": -1.0,
+          "title": "Weight",
+          "type": "number"
+        }
+      },
+      "required": [
+        "name",
+        "weight",
+        "rationale"
+      ],
+      "title": "ConfidenceFactor",
+      "type": "object"
+    },
+    "ConfidenceLevel": {
+      "enum": [
+        "LOW",
+        "MEDIUM",
+        "HIGH"
+      ],
+      "title": "ConfidenceLevel",
+      "type": "string"
+    },
+    "EngineInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "config_hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Config Hash",
+          "type": "string"
+        },
+        "name": {
+          "pattern": "^[a-z][a-z0-9_]{1,63}$",
+          "title": "Name",
+          "type": "string"
+        },
+        "version": {
+          "maxLength": 32,
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "version",
+        "config_hash"
+      ],
+      "title": "EngineInfo",
+      "type": "object"
+    },
+    "EvidenceRef": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_id": {
+          "pattern": "^art_[0-9a-f]{26}$",
+          "title": "Artifact Id",
+          "type": "string"
+        },
+        "locator": {
+          "description": "Position inside the artifact",
+          "maxLength": 512,
+          "minLength": 1,
+          "title": "Locator",
+          "type": "string"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "artifact_id",
+        "sha256",
+        "locator"
+      ],
+      "title": "EvidenceRef",
+      "type": "object"
+    },
+    "Reproducibility": {
+      "description": "Whether the *analysis* reproduces from recorded evidence (not exploitability).",
+      "enum": [
+        "NOT_ASSESSED",
+        "SINGLE_OBSERVATION",
+        "RECURRING_IN_CAPTURE",
+        "RECURRING_ACROSS_CAPTURES",
+        "REPRODUCED_BY_REVIEWER"
+      ],
+      "title": "Reproducibility",
+      "type": "string"
+    },
+    "ReviewStatus": {
+      "enum": [
+        "UNREVIEWED",
+        "IN_REVIEW",
+        "NEEDS_INFORMATION",
+        "CONFIRMED",
+        "REJECTED"
+      ],
+      "title": "ReviewStatus",
+      "type": "string"
+    }
+  },
+  "$id": "https://abyssinject.local/contracts/finding.v1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Fields every engine's finding carries, whatever its engine-specific body.",
+  "properties": {
+    "alternative_explanations": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Alternative Explanations",
+      "type": "array"
+    },
+    "classification": {
+      "title": "Classification",
+      "type": "string"
+    },
+    "confidence": {
+      "$ref": "#/$defs/Confidence"
+    },
+    "contract": {
+      "const": "abyss.finding/v1",
+      "default": "abyss.finding/v1",
+      "title": "Contract",
+      "type": "string"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "engine": {
+      "$ref": "#/$defs/EngineInfo"
+    },
+    "evidence": {
+      "items": {
+        "$ref": "#/$defs/EvidenceRef"
+      },
+      "minItems": 1,
+      "title": "Evidence",
+      "type": "array"
+    },
+    "finding_id": {
+      "maxLength": 64,
+      "minLength": 1,
+      "title": "Finding Id",
+      "type": "string"
+    },
+    "limitations": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    },
+    "reproducibility": {
+      "$ref": "#/$defs/Reproducibility",
+      "default": "NOT_ASSESSED"
+    },
+    "review_status": {
+      "$ref": "#/$defs/ReviewStatus",
+      "default": "UNREVIEWED"
+    },
+    "run_id": {
+      "title": "Run Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "finding_id",
+    "engine",
+    "run_id",
+    "classification",
+    "confidence",
+    "evidence",
+    "created_at"
+  ],
+  "title": "FindingEnvelope",
+  "type": "object"
+}

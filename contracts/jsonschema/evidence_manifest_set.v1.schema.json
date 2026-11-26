@@ -1,0 +1,495 @@
+{
+  "$defs": {
+    "ArtifactRun": {
+      "additionalProperties": false,
+      "properties": {
+        "config_hash": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Config Hash"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "engine_versions": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Engine Versions",
+          "type": "object"
+        },
+        "finished_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Finished At"
+        },
+        "kind": {
+          "maxLength": 32,
+          "title": "Kind",
+          "type": "string"
+        },
+        "roles": {
+          "items": {
+            "$ref": "#/$defs/RunRole"
+          },
+          "minItems": 1,
+          "title": "Roles",
+          "type": "array"
+        },
+        "run_id": {
+          "maxLength": 40,
+          "title": "Run Id",
+          "type": "string"
+        },
+        "source_commit": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Commit"
+        },
+        "started_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Started At"
+        },
+        "status": {
+          "maxLength": 16,
+          "title": "Status",
+          "type": "string"
+        },
+        "tool_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tool Version"
+        }
+      },
+      "required": [
+        "run_id",
+        "kind",
+        "status",
+        "roles",
+        "created_at"
+      ],
+      "title": "ArtifactRun",
+      "type": "object"
+    },
+    "EvidenceManifestDocument": {
+      "additionalProperties": false,
+      "description": "Everything recorded about one artifact: hashes, runs, engines and related findings.",
+      "properties": {
+        "analysis_runs": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ArtifactRun"
+          },
+          "title": "Analysis Runs",
+          "type": "array"
+        },
+        "artifact_id": {
+          "pattern": "^art_[0-9a-f]{26}$",
+          "title": "Artifact Id",
+          "type": "string"
+        },
+        "config_hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Config Hash",
+          "type": "string"
+        },
+        "contract": {
+          "const": "abyss.evidence_manifest/v2",
+          "default": "abyss.evidence_manifest/v2",
+          "title": "Contract",
+          "type": "string"
+        },
+        "engine_versions": {
+          "additionalProperties": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "description": "Every engine version that used this artifact",
+          "title": "Engine Versions",
+          "type": "object"
+        },
+        "hashes": {
+          "items": {
+            "$ref": "#/$defs/StoredHash"
+          },
+          "minItems": 1,
+          "title": "Hashes",
+          "type": "array"
+        },
+        "import_run_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Import Run Id"
+        },
+        "imported_at": {
+          "format": "date-time",
+          "title": "Imported At",
+          "type": "string"
+        },
+        "imported_by": {
+          "maxLength": 160,
+          "title": "Imported By",
+          "type": "string"
+        },
+        "integrity_scope": {
+          "default": "A matching SHA-256 shows that the stored bytes are the bytes recorded at import. It does not prove that the original capture is truthful, complete or authentic.",
+          "title": "Integrity Scope",
+          "type": "string"
+        },
+        "manifest_digest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Manifest Digest",
+          "type": "string"
+        },
+        "media_type": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Media Type"
+        },
+        "original_filename": {
+          "description": "Sanitized and redacted",
+          "maxLength": 255,
+          "title": "Original Filename",
+          "type": "string"
+        },
+        "related_finding_ids": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Related Finding Ids",
+          "type": "array"
+        },
+        "related_findings": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/RelatedFinding"
+          },
+          "title": "Related Findings",
+          "type": "array"
+        },
+        "related_findings_total": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Related Findings Total",
+          "type": "integer"
+        },
+        "sanitization_status": {
+          "$ref": "#/$defs/SanitizationStatus"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "size_bytes": {
+          "minimum": 0,
+          "title": "Size Bytes",
+          "type": "integer"
+        },
+        "source_commit": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Commit"
+        },
+        "source_type": {
+          "$ref": "#/$defs/SourceType"
+        },
+        "tool_version": {
+          "title": "Tool Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "artifact_id",
+        "sha256",
+        "size_bytes",
+        "source_type",
+        "original_filename",
+        "sanitization_status",
+        "imported_at",
+        "imported_by",
+        "tool_version",
+        "config_hash",
+        "hashes",
+        "manifest_digest"
+      ],
+      "title": "EvidenceManifestDocument",
+      "type": "object"
+    },
+    "FindingType": {
+      "enum": [
+        "structural_anomaly",
+        "source_finding",
+        "statistical_result"
+      ],
+      "title": "FindingType",
+      "type": "string"
+    },
+    "HashRole": {
+      "enum": [
+        "original",
+        "redacted_derivative",
+        "normalized_derivative"
+      ],
+      "title": "HashRole",
+      "type": "string"
+    },
+    "RelatedFinding": {
+      "additionalProperties": false,
+      "properties": {
+        "classification": {
+          "maxLength": 32,
+          "title": "Classification",
+          "type": "string"
+        },
+        "finding_id": {
+          "maxLength": 64,
+          "title": "Finding Id",
+          "type": "string"
+        },
+        "finding_type": {
+          "$ref": "#/$defs/FindingType"
+        },
+        "review_status": {
+          "anyOf": [
+            {
+              "maxLength": 32,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Review Status"
+        },
+        "run_id": {
+          "maxLength": 40,
+          "title": "Run Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "finding_id",
+        "finding_type",
+        "run_id",
+        "classification"
+      ],
+      "title": "RelatedFinding",
+      "type": "object"
+    },
+    "RunRole": {
+      "enum": [
+        "import",
+        "input",
+        "referenced"
+      ],
+      "title": "RunRole",
+      "type": "string"
+    },
+    "SanitizationStatus": {
+      "enum": [
+        "raw_restricted",
+        "raw_discarded",
+        "not_applicable"
+      ],
+      "title": "SanitizationStatus",
+      "type": "string"
+    },
+    "SourceType": {
+      "enum": [
+        "har",
+        "burp_xml",
+        "raw_http",
+        "proxy_log",
+        "source_directory",
+        "source_archive",
+        "git_repository",
+        "docker_export",
+        "binary",
+        "other"
+      ],
+      "title": "SourceType",
+      "type": "string"
+    },
+    "StoredHash": {
+      "additionalProperties": false,
+      "properties": {
+        "algorithm": {
+          "const": "sha256",
+          "default": "sha256",
+          "title": "Algorithm",
+          "type": "string"
+        },
+        "digest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Digest",
+          "type": "string"
+        },
+        "retained": {
+          "description": "Whether the bytes are kept in the evidence store",
+          "title": "Retained",
+          "type": "boolean"
+        },
+        "role": {
+          "$ref": "#/$defs/HashRole"
+        },
+        "size_bytes": {
+          "minimum": 0,
+          "title": "Size Bytes",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "role",
+        "digest",
+        "size_bytes",
+        "retained"
+      ],
+      "title": "StoredHash",
+      "type": "object"
+    }
+  },
+  "$id": "https://abyssinject.local/contracts/evidence_manifest_set.v1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "An exportable snapshot of every manifest, anchored by a Merkle root.",
+  "properties": {
+    "artifact_count": {
+      "minimum": 0,
+      "title": "Artifact Count",
+      "type": "integer"
+    },
+    "contract": {
+      "const": "abyss.evidence_manifest_set/v1",
+      "default": "abyss.evidence_manifest_set/v1",
+      "title": "Contract",
+      "type": "string"
+    },
+    "engine": {
+      "title": "Engine",
+      "type": "string"
+    },
+    "engine_version": {
+      "title": "Engine Version",
+      "type": "string"
+    },
+    "evidence_root": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Evidence Root",
+      "type": "string"
+    },
+    "generated_at": {
+      "format": "date-time",
+      "title": "Generated At",
+      "type": "string"
+    },
+    "generated_by": {
+      "maxLength": 160,
+      "title": "Generated By",
+      "type": "string"
+    },
+    "integrity_scope": {
+      "default": "A matching SHA-256 shows that the stored bytes are the bytes recorded at import. It does not prove that the original capture is truthful, complete or authentic.",
+      "title": "Integrity Scope",
+      "type": "string"
+    },
+    "manifests": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/EvidenceManifestDocument"
+      },
+      "title": "Manifests",
+      "type": "array"
+    },
+    "set_digest": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Set Digest",
+      "type": "string"
+    },
+    "tool_version": {
+      "title": "Tool Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "generated_at",
+    "generated_by",
+    "tool_version",
+    "engine",
+    "engine_version",
+    "artifact_count",
+    "evidence_root",
+    "set_digest"
+  ],
+  "title": "EvidenceManifestSet",
+  "type": "object"
+}

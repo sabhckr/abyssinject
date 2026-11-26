@@ -1,0 +1,1693 @@
+{
+  "version": 1,
+  "sinks": [
+    {
+      "id": "python.dbapi.execute",
+      "languages": [
+        "python"
+      ],
+      "api": "Python DB-API cursor/connection",
+      "kind": "raw_query",
+      "match": {
+        "methods": [
+          "execute",
+          "executemany",
+          "executescript",
+          "mogrify"
+        ],
+        "receivers": [
+          "cursor",
+          "cur",
+          "c",
+          "conn",
+          "connection",
+          "con",
+          "db",
+          "cnx",
+          "session"
+        ]
+      },
+      "query_arg": 0,
+      "query_keywords": [
+        "sql",
+        "query",
+        "operation",
+        "statement"
+      ],
+      "params_arg": 1,
+      "params_keywords": [
+        "params",
+        "parameters",
+        "args",
+        "vars",
+        "seq_of_parameters"
+      ],
+      "evidence_imports": [
+        "sqlite3",
+        "psycopg",
+        "psycopg2",
+        "pymysql",
+        "MySQLdb",
+        "mysql.connector",
+        "cx_Oracle",
+        "oracledb",
+        "pyodbc",
+        "pymssql",
+        "sqlalchemy",
+        "django.db",
+        "aiosqlite",
+        "aiomysql",
+        "databases"
+      ]
+    },
+    {
+      "id": "python.asyncpg.query",
+      "languages": [
+        "python"
+      ],
+      "api": "asyncpg connection",
+      "kind": "raw_query",
+      "match": {
+        "methods": [
+          "fetch",
+          "fetchrow",
+          "fetchval",
+          "execute",
+          "executemany"
+        ],
+        "require_import": true
+      },
+      "query_arg": 0,
+      "params_arg": "rest",
+      "evidence_imports": [
+        "asyncpg"
+      ]
+    },
+    {
+      "id": "python.sqlalchemy.text",
+      "languages": [
+        "python"
+      ],
+      "api": "SQLAlchemy text()",
+      "kind": "raw_query",
+      "match": {
+        "functions": [
+          "text",
+          "sqlalchemy.text",
+          "sa.text",
+          "sql.text"
+        ],
+        "require_import": true
+      },
+      "query_arg": 0,
+      "evidence_imports": [
+        "sqlalchemy"
+      ],
+      "notes": "text() only builds the statement; bound parameters are attached later with :name placeholders."
+    },
+    {
+      "id": "python.django.raw",
+      "languages": [
+        "python"
+      ],
+      "api": "Django Manager.raw()",
+      "kind": "orm_raw_query",
+      "match": {
+        "methods": [
+          "raw"
+        ],
+        "receivers": [
+          "objects"
+        ]
+      },
+      "query_arg": 0,
+      "query_keywords": [
+        "raw_query"
+      ],
+      "params_arg": 1,
+      "params_keywords": [
+        "params"
+      ],
+      "evidence_imports": [
+        "django"
+      ]
+    },
+    {
+      "id": "python.django.extra",
+      "languages": [
+        "python"
+      ],
+      "api": "Django QuerySet.extra()",
+      "kind": "query_fragment",
+      "match": {
+        "methods": [
+          "extra"
+        ],
+        "require_import": true
+      },
+      "query_arg": null,
+      "query_keywords": [
+        "where",
+        "select",
+        "tables",
+        "order_by"
+      ],
+      "params_keywords": [
+        "params",
+        "select_params"
+      ],
+      "evidence_imports": [
+        "django"
+      ]
+    },
+    {
+      "id": "python.django.rawsql",
+      "languages": [
+        "python"
+      ],
+      "api": "Django RawSQL()",
+      "kind": "query_fragment",
+      "match": {
+        "functions": [
+          "RawSQL"
+        ]
+      },
+      "query_arg": 0,
+      "query_keywords": [
+        "sql"
+      ],
+      "params_arg": 1,
+      "params_keywords": [
+        "params"
+      ],
+      "evidence_imports": [
+        "django"
+      ]
+    },
+    {
+      "id": "python.pandas.read_sql",
+      "languages": [
+        "python"
+      ],
+      "api": "pandas.read_sql",
+      "kind": "raw_query",
+      "match": {
+        "functions": [
+          "read_sql",
+          "read_sql_query",
+          "pd.read_sql",
+          "pd.read_sql_query",
+          "pandas.read_sql",
+          "pandas.read_sql_query"
+        ]
+      },
+      "query_arg": 0,
+      "query_keywords": [
+        "sql"
+      ],
+      "params_keywords": [
+        "params"
+      ],
+      "evidence_imports": [
+        "pandas"
+      ]
+    },
+    {
+      "id": "js.driver.query",
+      "languages": [
+        "javascript",
+        "typescript"
+      ],
+      "api": "Node SQL driver query()",
+      "kind": "raw_query",
+      "match": {
+        "methods": [
+          "query",
+          "execute"
+        ],
+        "receivers": [
+          "conn",
+          "connection",
+          "db",
+          "pool",
+          "client",
+          "sequelize",
+          "manager",
+          "datasource",
+          "dataSource",
+          "queryRunner",
+          "knex",
+          "trx",
+          "tx",
+          "sql"
+        ]
+      },
+      "query_arg": 0,
+      "params_arg": 1,
+      "evidence_imports": [
+        "mysql",
+        "mysql2",
+        "pg",
+        "mssql",
+        "oracledb",
+        "sqlite3",
+        "better-sqlite3",
+        "sequelize",
+        "typeorm",
+        "knex",
+        "tedious",
+        "postgres"
+      ]
+    },
+    {
+      "id": "js.knex.raw",
+      "languages": [
+        "javascript",
+        "typescript"
+      ],
+      "api": "knex / query-builder raw fragments",
+      "kind": "query_fragment",
+      "match": {
+        "methods": [
+          "raw",
+          "whereRaw",
+          "orWhereRaw",
+          "havingRaw",
+          "orderByRaw",
+          "groupByRaw",
+          "joinRaw",
+          "selectRaw",
+          "fromRaw"
+        ],
+        "require_import": true
+      },
+      "query_arg": 0,
+      "params_arg": 1,
+      "evidence_imports": [
+        "knex",
+        "objection",
+        "typeorm",
+        "sequelize",
+        "@mikro-orm"
+      ]
+    },
+    {
+      "id": "js.prisma.unsafe",
+      "languages": [
+        "javascript",
+        "typescript"
+      ],
+      "api": "Prisma $queryRawUnsafe/$executeRawUnsafe",
+      "kind": "raw_query",
+      "match": {
+        "methods": [
+          "$queryRawUnsafe",
+          "$executeRawUnsafe"
+        ]
+      },
+      "query_arg": 0,
+      "params_arg": "rest",
+      "evidence_imports": [
+        "@prisma/client"
+      ]
+    },
+    {
+      "id": "js.sqlite.statement",
+      "languages": [
+        "javascript",
+        "typescript"
+      ],
+      "api": "sqlite3 / better-sqlite3",
+      "kind": "raw_query",
+      "match": {
+        "methods": [
+          "exec",
+          "prepare",
+          "run",
+          "all",
+          "get",
+          "each"
+        ],
+        "require_import": true
+      },
+      "query_arg": 0,
+      "params_arg": 1,
+      "evidence_imports": [
+        "sqlite3",
+        "better-sqlite3",
+        "sqlite"
+      ]
+    },
+    {
+      "id": "php.mysqli.query_function",
+      "languages": [
+        "php"
+      ],
+      "api": "mysqli procedural",
+      "kind": "raw_query",
+      "match": {
+        "functions": [
+          "mysqli_query",
+          "mysqli_real_query",
+          "mysqli_multi_query",
+          "mysqli_prepare",
+          "mysqli_execute_query"
+        ]
+      },
+      "query_arg": 1,
+      "params_arg": 2
+    },
+    {
+      "id": "php.legacy.query_function",
+      "languages": [
+        "php"
+      ],
+      "api": "legacy / vendor query functions",
+      "kind": "raw_query",
+      "match": {
+        "functions": [
+          "mysql_query",
+          "mysql_unbuffered_query",
+          "mssql_query",
+          "sqlite_query",
+          "sqlite_exec",
+          "pg_query",
+          "pg_send_query",
+          "pg_prepare",
+          "odbc_exec",
+          "odbc_prepare",
+          "sqlsrv_query",
+          "sqlsrv_prepare",
+          "db2_exec",
+          "db2_prepare",
+          "oci_parse",
+          "ibase_query",
+          "pg_query_params"
+        ]
+      },
+      "query_arg": "last",
+      "notes": "Many of these take an optional connection first, so the query is taken from the last positional argument; for pg_query_params/sqlsrv_query that is the parameter array, so results for those two need review."
+    },
+    {
+      "id": "php.object.query",
+      "languages": [
+        "php"
+      ],
+      "api": "PDO / mysqli / DBAL objects",
+      "kind": "raw_query",
+      "match": {
+        "methods": [
+          "query",
+          "exec",
+          "prepare",
+          "multi_query",
+          "real_query",
+          "executeQuery",
+          "executeStatement",
+          "executeUpdate",
+          "fetchAll",
+          "fetchAssociative",
+          "fetchAllAssociative",
+          "fetchOne"
+        ],
+        "receivers": [
+          "pdo",
+          "db",
+          "dbh",
+          "mysqli",
+          "conn",
+          "connection",
+          "link",
+          "database",
+          "dbal",
+          "em"
+        ]
+      },
+      "query_arg": 0,
+      "params_arg": 1
+    },
+    {
+      "id": "php.laravel.raw",
+      "languages": [
+        "php"
+      ],
+      "api": "Laravel DB facade / query builder raw",
+      "kind": "query_fragment",
+      "match": {
+        "methods": [
+          "raw",
+          "whereRaw",
+          "orWhereRaw",
+          "havingRaw",
+          "orHavingRaw",
+          "orderByRaw",
+          "groupByRaw",
+          "selectRaw",
+          "unprepared"
+        ],
+        "receivers": [
+          "DB"
+        ]
+      },
+      "query_arg": 0,
+      "params_arg": 1,
+      "evidence_imports": [
+        "Illuminate"
+      ]
+    },
+    {
+      "id": "php.laravel.statement",
+      "languages": [
+        "php"
+      ],
+      "api": "Laravel DB::select/insert/update/delete/statement",
+      "kind": "raw_query",
+      "match": {
+        "methods": [
+          "select",
+          "insert",
+          "update",
+          "delete",
+          "statement",
+          "affectingStatement",
+          "selectOne",
+          "cursor"
+        ],
+        "receivers": [
+          "DB"
+        ],
+        "require_receiver": true
+      },
+      "query_arg": 0,
+      "params_arg": 1,
+      "evidence_imports": [
+        "Illuminate"
+      ]
+    },
+    {
+      "id": "php.wpdb.query",
+      "languages": [
+        "php"
+      ],
+      "api": "WordPress $wpdb",
+      "kind": "raw_query",
+      "match": {
+        "methods": [
+          "query",
+          "get_results",
+          "get_row",
+          "get_var",
+          "get_col"
+        ],
+        "receivers": [
+          "wpdb"
+        ],
+        "require_receiver": true
+      },
+      "query_arg": 0,
+      "notes": "$wpdb->prepare() returns a safely bound string; a prepare() call as the argument is reported as indirect."
+    },
+    {
+      "id": "php.doctrine.query",
+      "languages": [
+        "php"
+      ],
+      "api": "Doctrine createQuery/createNativeQuery",
+      "kind": "orm_raw_query",
+      "match": {
+        "methods": [
+          "createQuery",
+          "createNativeQuery"
+        ]
+      },
+      "query_arg": 0,
+      "evidence_imports": [
+        "Doctrine"
+      ]
+    },
+    {
+      "id": "java.jdbc.statement",
+      "languages": [
+        "java"
+      ],
+      "api": "JDBC Statement",
+      "kind": "raw_query",
+      "match": {
+        "methods": [
+          "executeQuery",
+          "executeUpdate",
+          "execute",
+          "executeLargeUpdate",
+          "addBatch"
+        ],
+        "receivers": [
+          "stmt",
+          "statement",
+          "st",
+          "s",
+          "stm"
+        ]
+      },
+      "query_arg": 0,
+      "evidence_imports": [
+        "java.sql",
+        "javax.sql"
+      ],
+      "notes": "Calls without arguments (PreparedStatement.executeQuery()) carry no query text and are not reported."
+    },
+    {
+      "id": "java.jdbc.prepare",
+      "languages": [
+        "java"
+      ],
+      "api": "JDBC Connection.prepareStatement/prepareCall",
+      "kind": "prepared_statement_text",
+      "match": {
+        "methods": [
+          "prepareStatement",
+          "prepareCall",
+          "nativeSQL"
+        ]
+      },
+      "query_arg": 0,
+      "evidence_imports": [
+        "java.sql",
+        "javax.sql"
+      ],
+      "notes": "Preparing a statement does not help when the statement text itself is built from input."
+    },
+    {
+      "id": "java.jpa.query",
+      "languages": [
+        "java"
+      ],
+      "api": "JPA / Hibernate query creation",
+      "kind": "orm_raw_query",
+      "match": {
+        "methods": [
+          "createQuery",
+          "createNativeQuery",
+          "createSQLQuery",
+          "createNamedQuery"
+        ]
+      },
+      "query_arg": 0,
+      "evidence_imports": [
+        "javax.persistence",
+        "jakarta.persistence",
+        "org.hibernate"
+      ]
+    },
+    {
+      "id": "java.spring.jdbctemplate",
+      "languages": [
+        "java"
+      ],
+      "api": "Spring JdbcTemplate",
+      "kind": "raw_query",
+      "match": {
+        "methods": [
+          "query",
+          "queryForObject",
+          "queryForList",
+          "queryForMap",
+          "queryForRowSet",
+          "queryForStream",
+          "update",
+          "batchUpdate",
+          "execute"
+        ],
+        "receivers": [
+          "jdbcTemplate",
+          "jdbc",
+          "template",
+          "namedParameterJdbcTemplate",
+          "jdbcClient"
+        ]
+      },
+      "query_arg": 0,
+      "params_arg": "rest",
+      "evidence_imports": [
+        "org.springframework.jdbc"
+      ]
+    },
+    {
+      "id": "go.database_sql.query",
+      "languages": [
+        "go"
+      ],
+      "api": "database/sql DB/Tx/Conn",
+      "kind": "raw_query",
+      "match": {
+        "methods": [
+          "Query",
+          "QueryRow",
+          "Exec",
+          "Prepare"
+        ],
+        "receivers": [
+          "db",
+          "tx",
+          "conn",
+          "stmt",
+          "DB",
+          "sqlDB",
+          "database"
+        ]
+      },
+      "query_arg": 0,
+      "params_arg": "rest",
+      "evidence_imports": [
+        "database/sql",
+        "github.com/jmoiron/sqlx",
+        "github.com/jackc/pgx"
+      ]
+    },
+    {
+      "id": "go.database_sql.query_context",
+      "languages": [
+        "go"
+      ],
+      "api": "database/sql *Context methods",
+      "kind": "raw_query",
+      "match": {
+        "methods": [
+          "QueryContext",
+          "QueryRowContext",
+          "ExecContext",
+          "PrepareContext"
+        ]
+      },
+      "query_arg": 1,
+      "params_arg": "rest",
+      "evidence_imports": [
+        "database/sql",
+        "github.com/jmoiron/sqlx",
+        "github.com/jackc/pgx"
+      ]
+    },
+    {
+      "id": "go.sqlx.query",
+      "languages": [
+        "go"
+      ],
+      "api": "sqlx",
+      "kind": "raw_query",
+      "match": {
+        "methods": [
+          "Get",
+          "Select",
+          "Queryx",
+          "QueryRowx",
+          "MustExec",
+          "NamedExec",
+          "NamedQuery"
+        ],
+        "require_import": true
+      },
+      "query_arg": 1,
+      "params_arg": "rest",
+      "evidence_imports": [
+        "github.com/jmoiron/sqlx"
+      ],
+      "notes": "Get/Select take the destination first; Queryx/MustExec take the query first, so for those the reported construction describes argument 1 and must be reviewed."
+    },
+    {
+      "id": "go.gorm.raw",
+      "languages": [
+        "go"
+      ],
+      "api": "GORM Raw/Exec/Where/Order",
+      "kind": "query_fragment",
+      "match": {
+        "methods": [
+          "Raw",
+          "Exec",
+          "Where",
+          "Or",
+          "Not",
+          "Order",
+          "Group",
+          "Having",
+          "Joins",
+          "Select"
+        ],
+        "require_import": true
+      },
+      "query_arg": 0,
+      "params_arg": "rest",
+      "evidence_imports": [
+        "gorm.io/gorm",
+        "github.com/jinzhu/gorm"
+      ]
+    },
+    {
+      "id": "csharp.ado.command",
+      "languages": [
+        "csharp"
+      ],
+      "api": "ADO.NET command constructors",
+      "kind": "raw_query",
+      "match": {
+        "constructors": [
+          "SqlCommand",
+          "OleDbCommand",
+          "OdbcCommand",
+          "NpgsqlCommand",
+          "MySqlCommand",
+          "SQLiteCommand",
+          "SqliteCommand",
+          "OracleCommand",
+          "SqlDataAdapter",
+          "OleDbDataAdapter",
+          "MySqlDataAdapter",
+          "NpgsqlDataAdapter"
+        ]
+      },
+      "query_arg": 0
+    },
+    {
+      "id": "csharp.ado.command_text",
+      "languages": [
+        "csharp"
+      ],
+      "api": "ADO.NET CommandText",
+      "kind": "raw_query",
+      "match": {
+        "properties": [
+          "CommandText"
+        ]
+      },
+      "query_arg": 0
+    },
+    {
+      "id": "csharp.efcore.raw",
+      "languages": [
+        "csharp"
+      ],
+      "api": "Entity Framework raw SQL",
+      "kind": "orm_raw_query",
+      "match": {
+        "methods": [
+          "FromSqlRaw",
+          "ExecuteSqlRaw",
+          "ExecuteSqlRawAsync",
+          "SqlQueryRaw",
+          "SqlQuery",
+          "ExecuteSqlCommand",
+          "ExecuteSqlCommandAsync"
+        ]
+      },
+      "query_arg": 0,
+      "params_arg": "rest",
+      "notes": "FromSql/FromSqlInterpolated/ExecuteSqlInterpolated parameterize interpolations and are not sinks."
+    },
+    {
+      "id": "csharp.dapper.query",
+      "languages": [
+        "csharp"
+      ],
+      "api": "Dapper",
+      "kind": "raw_query",
+      "match": {
+        "methods": [
+          "Query",
+          "QueryAsync",
+          "QueryFirst",
+          "QueryFirstAsync",
+          "QueryFirstOrDefault",
+          "QueryFirstOrDefaultAsync",
+          "QuerySingle",
+          "QuerySingleOrDefault",
+          "QueryMultiple",
+          "QueryMultipleAsync",
+          "Execute",
+          "ExecuteAsync",
+          "ExecuteScalar",
+          "ExecuteScalarAsync",
+          "ExecuteReader"
+        ],
+        "require_import": true
+      },
+      "query_arg": 0,
+      "params_arg": 1,
+      "params_keywords": [
+        "param"
+      ],
+      "evidence_imports": [
+        "Dapper"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "python.flask.request",
+      "languages": [
+        "python"
+      ],
+      "kind": "http_request",
+      "framework": "Flask / Quart",
+      "member_prefixes": [
+        "request.args",
+        "request.form",
+        "request.values",
+        "request.cookies",
+        "request.headers",
+        "request.json",
+        "request.get_json",
+        "request.data",
+        "request.files",
+        "request.view_args"
+      ]
+    },
+    {
+      "id": "python.django.request",
+      "languages": [
+        "python"
+      ],
+      "kind": "http_request",
+      "framework": "Django / DRF",
+      "member_prefixes": [
+        "request.GET",
+        "request.POST",
+        "request.COOKIES",
+        "request.META",
+        "request.body",
+        "request.query_params",
+        "request.data",
+        "self.request.GET",
+        "self.request.POST",
+        "self.kwargs"
+      ]
+    },
+    {
+      "id": "python.starlette.request",
+      "languages": [
+        "python"
+      ],
+      "kind": "http_request",
+      "framework": "Starlette / FastAPI Request",
+      "member_prefixes": [
+        "request.query_params",
+        "request.path_params",
+        "request.cookies",
+        "request.headers"
+      ]
+    },
+    {
+      "id": "js.express.request",
+      "languages": [
+        "javascript",
+        "typescript"
+      ],
+      "kind": "http_request",
+      "framework": "Express / Koa / Fastify",
+      "member_prefixes": [
+        "req.query",
+        "req.body",
+        "req.params",
+        "req.cookies",
+        "req.headers",
+        "req.signedCookies",
+        "request.query",
+        "request.body",
+        "request.params",
+        "request.headers",
+        "ctx.query",
+        "ctx.params",
+        "ctx.request.query",
+        "ctx.request.body",
+        "ctx.request.headers"
+      ]
+    },
+    {
+      "id": "js.lambda.event",
+      "languages": [
+        "javascript",
+        "typescript"
+      ],
+      "kind": "http_request",
+      "framework": "AWS Lambda / API Gateway",
+      "member_prefixes": [
+        "event.queryStringParameters",
+        "event.pathParameters",
+        "event.body",
+        "event.headers",
+        "event.multiValueQueryStringParameters"
+      ]
+    },
+    {
+      "id": "ts.nest.decorators",
+      "languages": [
+        "typescript"
+      ],
+      "kind": "http_request",
+      "framework": "NestJS",
+      "parameter_annotations": [
+        "Query",
+        "Param",
+        "Body",
+        "Headers",
+        "Req",
+        "Request"
+      ]
+    },
+    {
+      "id": "php.superglobals",
+      "languages": [
+        "php"
+      ],
+      "kind": "http_request",
+      "framework": "PHP",
+      "variables": [
+        "$_GET",
+        "$_POST",
+        "$_REQUEST",
+        "$_COOKIE",
+        "$_SERVER",
+        "$_FILES"
+      ]
+    },
+    {
+      "id": "php.laravel.request",
+      "languages": [
+        "php"
+      ],
+      "kind": "http_request",
+      "framework": "Laravel / Symfony Request",
+      "call": {
+        "methods": [
+          "input",
+          "query",
+          "post",
+          "get",
+          "all",
+          "cookie",
+          "header",
+          "route",
+          "json",
+          "only",
+          "except"
+        ],
+        "receivers": [
+          "request",
+          "req"
+        ],
+        "require_receiver": true
+      },
+      "member_prefixes": [
+        "request.query",
+        "request.request",
+        "request.cookies",
+        "request.headers",
+        "request.attributes"
+      ]
+    },
+    {
+      "id": "java.servlet.request",
+      "languages": [
+        "java"
+      ],
+      "kind": "http_request",
+      "framework": "Servlet API",
+      "call": {
+        "methods": [
+          "getParameter",
+          "getParameterValues",
+          "getParameterMap",
+          "getHeader",
+          "getHeaders",
+          "getQueryString",
+          "getCookies",
+          "getInputStream",
+          "getReader",
+          "getPathInfo",
+          "getRequestURI"
+        ]
+      }
+    },
+    {
+      "id": "java.spring.annotations",
+      "languages": [
+        "java"
+      ],
+      "kind": "http_request",
+      "framework": "Spring MVC / JAX-RS",
+      "parameter_annotations": [
+        "RequestParam",
+        "PathVariable",
+        "RequestBody",
+        "RequestHeader",
+        "CookieValue",
+        "MatrixVariable",
+        "QueryParam",
+        "PathParam",
+        "FormParam",
+        "HeaderParam",
+        "CookieParam"
+      ]
+    },
+    {
+      "id": "go.nethttp.request",
+      "languages": [
+        "go"
+      ],
+      "kind": "http_request",
+      "framework": "net/http",
+      "member_prefixes": [
+        "r.URL.Query",
+        "r.Form",
+        "r.PostForm",
+        "r.Header",
+        "r.URL.Path",
+        "r.URL.RawQuery",
+        "r.Body",
+        "req.URL.Query",
+        "req.Form",
+        "req.PostForm",
+        "req.Header",
+        "req.Body",
+        "request.URL.Query"
+      ],
+      "call": {
+        "methods": [
+          "FormValue",
+          "PostFormValue",
+          "PathValue"
+        ],
+        "receivers": [
+          "r",
+          "req",
+          "request"
+        ],
+        "require_receiver": true
+      }
+    },
+    {
+      "id": "go.web_frameworks",
+      "languages": [
+        "go"
+      ],
+      "kind": "http_request",
+      "framework": "gin / echo / fiber",
+      "call": {
+        "methods": [
+          "Query",
+          "DefaultQuery",
+          "Param",
+          "Params",
+          "PostForm",
+          "DefaultPostForm",
+          "GetHeader",
+          "Cookie",
+          "QueryParam",
+          "QueryParams",
+          "FormValue",
+          "BodyParser",
+          "ShouldBind",
+          "ShouldBindJSON",
+          "BindJSON",
+          "Bind"
+        ],
+        "receivers": [
+          "c",
+          "ctx"
+        ],
+        "require_receiver": true
+      }
+    },
+    {
+      "id": "go.mux.vars",
+      "languages": [
+        "go"
+      ],
+      "kind": "http_path",
+      "framework": "gorilla/mux",
+      "call": {
+        "functions": [
+          "mux.Vars",
+          "chi.URLParam"
+        ]
+      }
+    },
+    {
+      "id": "csharp.aspnet.request",
+      "languages": [
+        "csharp"
+      ],
+      "kind": "http_request",
+      "framework": "ASP.NET",
+      "member_prefixes": [
+        "Request.Query",
+        "Request.Form",
+        "Request.Cookies",
+        "Request.Headers",
+        "Request.QueryString",
+        "Request.Params",
+        "Request.RouteValues",
+        "Request.Body",
+        "HttpContext.Request.Query",
+        "HttpContext.Request.Form",
+        "context.Request.Query"
+      ]
+    },
+    {
+      "id": "csharp.aspnet.binding",
+      "languages": [
+        "csharp"
+      ],
+      "kind": "http_request",
+      "framework": "ASP.NET Core model binding",
+      "parameter_annotations": [
+        "FromQuery",
+        "FromBody",
+        "FromRoute",
+        "FromForm",
+        "FromHeader"
+      ]
+    }
+  ],
+  "sanitizers": [
+    {
+      "id": "python.cast.number",
+      "languages": [
+        "python"
+      ],
+      "kind": "type_conversion",
+      "match": {
+        "functions": [
+          "int",
+          "float",
+          "decimal.Decimal",
+          "Decimal",
+          "uuid.UUID",
+          "UUID"
+        ]
+      },
+      "effective_contexts": [
+        "numeric",
+        "quoted_string"
+      ],
+      "ineffective_contexts": [
+        "identifier",
+        "keyword"
+      ],
+      "notes": "The result can only be a number or UUID. It is safe as a value, but it is not a valid table or column name.",
+      "value_arg": 0
+    },
+    {
+      "id": "python.identifier.quoting",
+      "languages": [
+        "python"
+      ],
+      "kind": "identifier_quoting",
+      "match": {
+        "methods": [
+          "Identifier",
+          "quote_identifier",
+          "quote_ident"
+        ]
+      },
+      "effective_contexts": [
+        "identifier"
+      ],
+      "ineffective_contexts": [
+        "numeric"
+      ],
+      "notes": "psycopg sql.Identifier and dialect quoting make an identifier safe; they do not make values safe.",
+      "value_arg": 0
+    },
+    {
+      "id": "python.escape.string",
+      "languages": [
+        "python"
+      ],
+      "kind": "escaping",
+      "match": {
+        "methods": [
+          "escape_string",
+          "literal"
+        ],
+        "require_import": false,
+        "receivers": [
+          "conn",
+          "connection",
+          "cursor",
+          "cur",
+          "db",
+          "MySQLdb",
+          "pymysql",
+          "converters"
+        ]
+      },
+      "effective_contexts": [
+        "quoted_string"
+      ],
+      "ineffective_contexts": [
+        "numeric",
+        "identifier",
+        "keyword"
+      ],
+      "notes": "Driver escaping protects a value only inside a quoted string literal with a matching connection charset.",
+      "value_arg": 0
+    },
+    {
+      "id": "js.cast.number",
+      "languages": [
+        "javascript",
+        "typescript"
+      ],
+      "kind": "type_conversion",
+      "match": {
+        "functions": [
+          "parseInt",
+          "parseFloat",
+          "Number",
+          "BigInt",
+          "Number.parseInt",
+          "Number.parseFloat"
+        ]
+      },
+      "effective_contexts": [
+        "numeric",
+        "quoted_string"
+      ],
+      "ineffective_contexts": [
+        "identifier",
+        "keyword"
+      ],
+      "notes": "Produces a number (or NaN). parseInt('1 OR 1=1') returns 1, so the conversion itself is the protection.",
+      "value_arg": 0
+    },
+    {
+      "id": "js.escape.sql",
+      "languages": [
+        "javascript",
+        "typescript"
+      ],
+      "kind": "escaping",
+      "match": {
+        "methods": [
+          "escape",
+          "escapeLiteral",
+          "format"
+        ],
+        "receivers": [
+          "mysql",
+          "connection",
+          "conn",
+          "pool",
+          "SqlString",
+          "client",
+          "db"
+        ],
+        "require_receiver": true
+      },
+      "effective_contexts": [
+        "quoted_string"
+      ],
+      "ineffective_contexts": [
+        "identifier",
+        "keyword"
+      ],
+      "notes": "mysql.escape()/pg escapeLiteral() quote a value. They are not valid for identifiers; use escapeId/escapeIdentifier for those."
+    },
+    {
+      "id": "js.escape.identifier",
+      "languages": [
+        "javascript",
+        "typescript"
+      ],
+      "kind": "identifier_quoting",
+      "match": {
+        "methods": [
+          "escapeId",
+          "escapeIdentifier"
+        ]
+      },
+      "effective_contexts": [
+        "identifier"
+      ],
+      "ineffective_contexts": [
+        "numeric",
+        "quoted_string"
+      ],
+      "notes": "Quotes identifiers only.",
+      "value_arg": 0
+    },
+    {
+      "id": "js.html.encoding",
+      "languages": [
+        "javascript",
+        "typescript"
+      ],
+      "kind": "non_sql_encoding",
+      "match": {
+        "functions": [
+          "encodeURIComponent",
+          "encodeURI",
+          "escape",
+          "escapeHtml"
+        ]
+      },
+      "ineffective_contexts": [
+        "numeric",
+        "quoted_string",
+        "identifier",
+        "keyword",
+        "like_pattern"
+      ],
+      "notes": "URL/HTML encoding does not neutralise SQL metacharacters in every case and must not be counted as SQL sanitization.",
+      "value_arg": 0
+    },
+    {
+      "id": "php.cast.number",
+      "languages": [
+        "php"
+      ],
+      "kind": "type_conversion",
+      "match": {
+        "functions": [
+          "intval",
+          "floatval",
+          "boolval",
+          "abs"
+        ]
+      },
+      "casts": [
+        "int",
+        "integer",
+        "float",
+        "double",
+        "bool",
+        "boolean"
+      ],
+      "effective_contexts": [
+        "numeric",
+        "quoted_string"
+      ],
+      "ineffective_contexts": [
+        "identifier",
+        "keyword"
+      ],
+      "notes": "Integer/float conversion yields a number.",
+      "value_arg": 0
+    },
+    {
+      "id": "php.escape.string",
+      "languages": [
+        "php"
+      ],
+      "kind": "escaping",
+      "match": {
+        "functions": [
+          "mysqli_real_escape_string",
+          "mysql_real_escape_string",
+          "mysql_escape_string",
+          "pg_escape_string",
+          "pg_escape_literal",
+          "sqlite_escape_string",
+          "addslashes",
+          "esc_sql"
+        ],
+        "methods": [
+          "real_escape_string",
+          "escape_string",
+          "quote"
+        ]
+      },
+      "effective_contexts": [
+        "quoted_string"
+      ],
+      "ineffective_contexts": [
+        "numeric",
+        "identifier",
+        "keyword"
+      ],
+      "notes": "Escaping is only effective inside a quoted string literal; addslashes is unsafe with multi-byte charsets; unquoted numeric contexts remain injectable.",
+      "value_arg": 0,
+      "value_args": {
+        "mysqli_real_escape_string": "last",
+        "pg_escape_string": "last",
+        "pg_escape_literal": "last"
+      }
+    },
+    {
+      "id": "php.escape.identifier",
+      "languages": [
+        "php"
+      ],
+      "kind": "identifier_quoting",
+      "match": {
+        "functions": [
+          "pg_escape_identifier"
+        ],
+        "methods": [
+          "quoteIdentifier",
+          "quoteSingleIdentifier"
+        ]
+      },
+      "effective_contexts": [
+        "identifier"
+      ],
+      "ineffective_contexts": [
+        "numeric",
+        "quoted_string"
+      ],
+      "notes": "Quotes identifiers only.",
+      "value_arg": 0,
+      "value_args": {
+        "pg_escape_identifier": "last"
+      }
+    },
+    {
+      "id": "php.html.encoding",
+      "languages": [
+        "php"
+      ],
+      "kind": "non_sql_encoding",
+      "match": {
+        "functions": [
+          "htmlspecialchars",
+          "htmlentities",
+          "urlencode",
+          "rawurlencode",
+          "strip_tags"
+        ]
+      },
+      "ineffective_contexts": [
+        "numeric",
+        "quoted_string",
+        "identifier",
+        "keyword",
+        "like_pattern"
+      ],
+      "notes": "Output encoding for HTML/URLs is not SQL sanitization.",
+      "value_arg": 0
+    },
+    {
+      "id": "php.filter.int",
+      "languages": [
+        "php"
+      ],
+      "kind": "type_conversion",
+      "match": {
+        "functions": [
+          "filter_var",
+          "filter_input"
+        ]
+      },
+      "effective_contexts": [],
+      "ineffective_contexts": [],
+      "notes": "Effect depends on the filter flag (FILTER_VALIDATE_INT protects numeric contexts; FILTER_DEFAULT does nothing); reported for review.",
+      "value_args": {
+        "filter_var": 0
+      }
+    },
+    {
+      "id": "java.cast.number",
+      "languages": [
+        "java"
+      ],
+      "kind": "type_conversion",
+      "match": {
+        "methods": [
+          "parseInt",
+          "parseLong",
+          "parseDouble",
+          "parseFloat",
+          "valueOf",
+          "fromString"
+        ],
+        "receivers": [
+          "Integer",
+          "Long",
+          "Double",
+          "Float",
+          "Short",
+          "UUID",
+          "BigDecimal",
+          "BigInteger"
+        ],
+        "require_receiver": true
+      },
+      "effective_contexts": [
+        "numeric",
+        "quoted_string"
+      ],
+      "ineffective_contexts": [
+        "identifier",
+        "keyword"
+      ],
+      "notes": "Numeric/UUID parsing yields a typed value.",
+      "value_arg": 0
+    },
+    {
+      "id": "java.escape.esapi",
+      "languages": [
+        "java"
+      ],
+      "kind": "escaping",
+      "match": {
+        "methods": [
+          "encodeForSQL",
+          "escapeSql"
+        ]
+      },
+      "effective_contexts": [
+        "quoted_string"
+      ],
+      "ineffective_contexts": [
+        "numeric",
+        "identifier",
+        "keyword"
+      ],
+      "notes": "Codec escaping depends on the database dialect and quoting; prefer bound parameters.",
+      "value_arg": 0,
+      "value_args": {
+        "encodeForSQL": "last"
+      }
+    },
+    {
+      "id": "go.cast.number",
+      "languages": [
+        "go"
+      ],
+      "kind": "type_conversion",
+      "match": {
+        "methods": [
+          "Atoi",
+          "ParseInt",
+          "ParseUint",
+          "ParseFloat",
+          "ParseBool",
+          "Parse"
+        ],
+        "receivers": [
+          "strconv",
+          "uuid"
+        ],
+        "require_receiver": true
+      },
+      "effective_contexts": [
+        "numeric",
+        "quoted_string"
+      ],
+      "ineffective_contexts": [
+        "identifier",
+        "keyword"
+      ],
+      "notes": "strconv parsing yields a number; uuid.Parse a UUID.",
+      "value_arg": 0
+    },
+    {
+      "id": "go.identifier.quoting",
+      "languages": [
+        "go"
+      ],
+      "kind": "identifier_quoting",
+      "match": {
+        "methods": [
+          "QuoteIdentifier",
+          "Sanitize"
+        ],
+        "receivers": [
+          "pq",
+          "pgx",
+          "Identifier"
+        ],
+        "require_receiver": true
+      },
+      "effective_contexts": [
+        "identifier"
+      ],
+      "ineffective_contexts": [
+        "numeric",
+        "quoted_string"
+      ],
+      "notes": "Quotes identifiers only.",
+      "value_arg": 0
+    },
+    {
+      "id": "csharp.cast.number",
+      "languages": [
+        "csharp"
+      ],
+      "kind": "type_conversion",
+      "match": {
+        "methods": [
+          "Parse",
+          "TryParse",
+          "ToInt32",
+          "ToInt64",
+          "ToDecimal",
+          "ToDouble"
+        ],
+        "receivers": [
+          "int",
+          "long",
+          "decimal",
+          "double",
+          "Guid",
+          "Int32",
+          "Int64",
+          "Convert"
+        ],
+        "require_receiver": true
+      },
+      "effective_contexts": [
+        "numeric",
+        "quoted_string"
+      ],
+      "ineffective_contexts": [
+        "identifier",
+        "keyword"
+      ],
+      "notes": "Numeric/Guid parsing yields a typed value.",
+      "value_arg": 0
+    },
+    {
+      "id": "csharp.html.encoding",
+      "languages": [
+        "csharp"
+      ],
+      "kind": "non_sql_encoding",
+      "match": {
+        "methods": [
+          "HtmlEncode",
+          "UrlEncode",
+          "JavaScriptStringEncode"
+        ]
+      },
+      "ineffective_contexts": [
+        "numeric",
+        "quoted_string",
+        "identifier",
+        "keyword",
+        "like_pattern"
+      ],
+      "notes": "Output encoding is not SQL sanitization.",
+      "value_arg": 0
+    }
+  ]
+}

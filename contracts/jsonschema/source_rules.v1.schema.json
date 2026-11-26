@@ -1,0 +1,427 @@
+{
+  "$defs": {
+    "CallMatch": {
+      "additionalProperties": false,
+      "description": "Name-based call matching. Names are compared exactly (PHP: case-insensitively).",
+      "properties": {
+        "constructors": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Constructors",
+          "type": "array"
+        },
+        "functions": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Functions",
+          "type": "array"
+        },
+        "methods": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Methods",
+          "type": "array"
+        },
+        "properties": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Properties",
+          "type": "array"
+        },
+        "receivers": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Receivers",
+          "type": "array"
+        },
+        "require_import": {
+          "default": false,
+          "title": "Require Import",
+          "type": "boolean"
+        },
+        "require_receiver": {
+          "default": false,
+          "title": "Require Receiver",
+          "type": "boolean"
+        }
+      },
+      "title": "CallMatch",
+      "type": "object"
+    },
+    "Language": {
+      "enum": [
+        "python",
+        "javascript",
+        "typescript",
+        "php",
+        "java",
+        "go",
+        "csharp"
+      ],
+      "title": "Language",
+      "type": "string"
+    },
+    "SanitizerRule": {
+      "additionalProperties": false,
+      "properties": {
+        "casts": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Casts",
+          "type": "array"
+        },
+        "effective_contexts": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/SqlContext"
+          },
+          "title": "Effective Contexts",
+          "type": "array"
+        },
+        "id": {
+          "pattern": "^[a-z0-9_.-]{3,80}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "ineffective_contexts": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/SqlContext"
+          },
+          "title": "Ineffective Contexts",
+          "type": "array"
+        },
+        "kind": {
+          "enum": [
+            "type_conversion",
+            "escaping",
+            "identifier_quoting",
+            "non_sql_encoding"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "languages": {
+          "items": {
+            "$ref": "#/$defs/Language"
+          },
+          "minItems": 1,
+          "title": "Languages",
+          "type": "array"
+        },
+        "match": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CallMatch"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "notes": {
+          "maxLength": 600,
+          "minLength": 1,
+          "title": "Notes",
+          "type": "string"
+        },
+        "value_arg": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "const": "last",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value Arg"
+        },
+        "value_args": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "const": "last",
+                "type": "string"
+              }
+            ]
+          },
+          "title": "Value Args",
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "languages",
+        "kind",
+        "notes"
+      ],
+      "title": "SanitizerRule",
+      "type": "object"
+    },
+    "SinkRule": {
+      "additionalProperties": false,
+      "properties": {
+        "api": {
+          "maxLength": 120,
+          "title": "Api",
+          "type": "string"
+        },
+        "evidence_imports": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Imports",
+          "type": "array"
+        },
+        "id": {
+          "pattern": "^[a-z0-9_.-]{3,80}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "raw_query",
+            "query_fragment",
+            "prepared_statement_text",
+            "orm_raw_query"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "languages": {
+          "items": {
+            "$ref": "#/$defs/Language"
+          },
+          "minItems": 1,
+          "title": "Languages",
+          "type": "array"
+        },
+        "match": {
+          "$ref": "#/$defs/CallMatch"
+        },
+        "notes": {
+          "default": "",
+          "title": "Notes",
+          "type": "string"
+        },
+        "params_arg": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "const": "rest",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Params Arg"
+        },
+        "params_keywords": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Params Keywords",
+          "type": "array"
+        },
+        "query_arg": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "const": "last",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": 0,
+          "title": "Query Arg"
+        },
+        "query_keywords": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Query Keywords",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "languages",
+        "api",
+        "kind",
+        "match"
+      ],
+      "title": "SinkRule",
+      "type": "object"
+    },
+    "SourceRule": {
+      "additionalProperties": false,
+      "properties": {
+        "call": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CallMatch"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "evidence_imports": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Imports",
+          "type": "array"
+        },
+        "framework": {
+          "maxLength": 80,
+          "title": "Framework",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[a-z0-9_.-]{3,80}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "http_parameter",
+            "http_body",
+            "http_header",
+            "http_cookie",
+            "http_path",
+            "http_request"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "languages": {
+          "items": {
+            "$ref": "#/$defs/Language"
+          },
+          "minItems": 1,
+          "title": "Languages",
+          "type": "array"
+        },
+        "member_prefixes": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Member Prefixes",
+          "type": "array"
+        },
+        "parameter_annotations": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Parameter Annotations",
+          "type": "array"
+        },
+        "variables": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Variables",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "languages",
+        "kind",
+        "framework"
+      ],
+      "title": "SourceRule",
+      "type": "object"
+    },
+    "SqlContext": {
+      "description": "Where a value ends up inside a SQL statement (decides which sanitizer helps).",
+      "enum": [
+        "numeric",
+        "quoted_string",
+        "identifier",
+        "keyword",
+        "like_pattern",
+        "whole_query"
+      ],
+      "title": "SqlContext",
+      "type": "string"
+    }
+  },
+  "$id": "https://abyssinject.local/contracts/source_rules.v1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "sanitizers": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/SanitizerRule"
+      },
+      "title": "Sanitizers",
+      "type": "array"
+    },
+    "sinks": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/SinkRule"
+      },
+      "title": "Sinks",
+      "type": "array"
+    },
+    "sources": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/SourceRule"
+      },
+      "title": "Sources",
+      "type": "array"
+    },
+    "version": {
+      "minimum": 1,
+      "title": "Version",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "version"
+  ],
+  "title": "RuleSet",
+  "type": "object"
+}

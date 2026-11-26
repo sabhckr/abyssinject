@@ -1,0 +1,93 @@
+{
+  "$defs": {
+    "SkippedEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "index": {
+          "minimum": 0,
+          "title": "Index",
+          "type": "integer"
+        },
+        "reason": {
+          "maxLength": 64,
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "index",
+        "reason"
+      ],
+      "title": "SkippedEntry",
+      "type": "object"
+    },
+    "SourceFormat": {
+      "enum": [
+        "har",
+        "burp_xml",
+        "raw_http",
+        "proxy_log"
+      ],
+      "title": "SourceFormat",
+      "type": "string"
+    }
+  },
+  "$id": "https://abyssinject.local/contracts/ingest_summary.v1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Final NDJSON record written by every ingester (Python worker or Go binary).",
+  "properties": {
+    "contract": {
+      "const": "abyss.ingest_summary/v1",
+      "default": "abyss.ingest_summary/v1",
+      "title": "Contract",
+      "type": "string"
+    },
+    "entries_seen": {
+      "minimum": 0,
+      "title": "Entries Seen",
+      "type": "integer"
+    },
+    "ingester": {
+      "maxLength": 64,
+      "title": "Ingester",
+      "type": "string"
+    },
+    "ingester_version": {
+      "maxLength": 32,
+      "title": "Ingester Version",
+      "type": "string"
+    },
+    "messages_emitted": {
+      "minimum": 0,
+      "title": "Messages Emitted",
+      "type": "integer"
+    },
+    "skipped": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/SkippedEntry"
+      },
+      "title": "Skipped",
+      "type": "array"
+    },
+    "skipped_total": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Skipped Total",
+      "type": "integer"
+    },
+    "source_format": {
+      "$ref": "#/$defs/SourceFormat"
+    }
+  },
+  "required": [
+    "ingester",
+    "ingester_version",
+    "source_format",
+    "entries_seen",
+    "messages_emitted"
+  ],
+  "title": "IngestSummary",
+  "type": "object"
+}

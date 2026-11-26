@@ -1,0 +1,682 @@
+{
+ "_comment": "Hand-reviewed expectations for the polyglot fixture. Sink rows: line, rule, query construction, bound parameters, placeholder count, match confidence.",
+ "files": {
+  "cs/ItemsController.cs": {
+   "language": "csharp",
+   "status": "parsed",
+   "dynamic_constructs": {},
+   "symbols": [
+    [
+     "class",
+     "Shop.Web.ItemsController"
+    ],
+    [
+     "method",
+     "Shop.Web.ItemsController.Find"
+    ]
+   ],
+   "sinks": [
+    [
+     13,
+     "csharp.ado.command",
+     "concatenated",
+     false,
+     0,
+     "high"
+    ],
+    [
+     14,
+     "csharp.ado.command_text",
+     "interpolated",
+     false,
+     0,
+     "high"
+    ],
+    [
+     15,
+     "csharp.ado.command_text",
+     "constant",
+     false,
+     1,
+     "high"
+    ],
+    [
+     16,
+     "csharp.dapper.query",
+     "constant",
+     true,
+     1,
+     "high"
+    ]
+   ],
+   "sources": [
+    [
+     11,
+     "csharp.aspnet.binding"
+    ],
+    [
+     17,
+     "csharp.aspnet.request"
+    ]
+   ],
+   "sanitizers": [
+    [
+     17,
+     "csharp.cast.number"
+    ]
+   ]
+  },
+  "go/store.go": {
+   "language": "go",
+   "status": "parsed",
+   "dynamic_constructs": {},
+   "symbols": [
+    [
+     "struct",
+     "store.Store"
+    ],
+    [
+     "method",
+     "store.Store.Item"
+    ]
+   ],
+   "sinks": [
+    [
+     17,
+     "go.database_sql.query",
+     "concatenated",
+     false,
+     0,
+     "high"
+    ],
+    [
+     18,
+     "go.database_sql.query",
+     "constant",
+     true,
+     1,
+     "high"
+    ],
+    [
+     19,
+     "go.database_sql.query_context",
+     "formatted",
+     false,
+     0,
+     "high"
+    ]
+   ],
+   "sources": [
+    [
+     16,
+     "go.nethttp.request"
+    ],
+    [
+     20,
+     "go.nethttp.request"
+    ]
+   ],
+   "sanitizers": [
+    [
+     20,
+     "go.cast.number"
+    ]
+   ]
+  },
+  "java/com/shop/ItemServlet.java": {
+   "language": "java",
+   "status": "parsed",
+   "dynamic_constructs": {},
+   "symbols": [
+    [
+     "class",
+     "com.shop.ItemServlet"
+    ],
+    [
+     "method",
+     "com.shop.ItemServlet.handle"
+    ]
+   ],
+   "sinks": [
+    [
+     15,
+     "java.jdbc.statement",
+     "concatenated",
+     false,
+     0,
+     "high"
+    ],
+    [
+     16,
+     "java.jdbc.prepare",
+     "constant",
+     false,
+     1,
+     "high"
+    ],
+    [
+     21,
+     "java.spring.jdbctemplate",
+     "formatted",
+     false,
+     0,
+     "high"
+    ],
+    [
+     22,
+     "java.spring.jdbctemplate",
+     "constant",
+     true,
+     1,
+     "high"
+    ]
+   ],
+   "sources": [
+    [
+     13,
+     "java.servlet.request"
+    ]
+   ],
+   "sanitizers": [
+    [
+     19,
+     "java.cast.number"
+    ]
+   ]
+  },
+  "js/broken.js": {
+   "language": "javascript",
+   "status": "partial",
+   "dynamic_constructs": {},
+   "symbols": [],
+   "sinks": [
+    [
+     1,
+     "js.driver.query",
+     "concatenated",
+     false,
+     0,
+     "high"
+    ]
+   ],
+   "sources": [],
+   "sanitizers": []
+  },
+  "js/routes.js": {
+   "language": "javascript",
+   "status": "parsed",
+   "dynamic_constructs": {},
+   "symbols": [
+    [
+     "function",
+     "register"
+    ],
+    [
+     "function",
+     "register.<anonymous:7>"
+    ],
+    [
+     "function",
+     "register.<anonymous:7>.<anonymous:9>"
+    ]
+   ],
+   "sinks": [
+    [
+     9,
+     "js.driver.query",
+     "concatenated",
+     false,
+     0,
+     "high"
+    ],
+    [
+     10,
+     "js.driver.query",
+     "interpolated",
+     false,
+     0,
+     "high"
+    ],
+    [
+     11,
+     "js.driver.query",
+     "constant",
+     true,
+     1,
+     "high"
+    ],
+    [
+     12,
+     "js.knex.raw",
+     "constant",
+     true,
+     1,
+     "high"
+    ],
+    [
+     13,
+     "js.knex.raw",
+     "interpolated",
+     false,
+     0,
+     "high"
+    ]
+   ],
+   "sources": [
+    [
+     8,
+     "js.express.request"
+    ],
+    [
+     12,
+     "js.express.request"
+    ],
+    [
+     13,
+     "js.express.request"
+    ]
+   ],
+   "sanitizers": [
+    [
+     14,
+     "js.cast.number"
+    ]
+   ]
+  },
+  "php/legacy.php": {
+   "language": "php",
+   "status": "parsed",
+   "dynamic_constructs": {
+    "variable_function_call": 1
+   },
+   "symbols": [
+    [
+     "function",
+     "Shop.Legacy.show"
+    ]
+   ],
+   "sinks": [
+    [
+     9,
+     "php.mysqli.query_function",
+     "interpolated",
+     false,
+     0,
+     "high"
+    ],
+    [
+     10,
+     "php.mysqli.query_function",
+     "concatenated",
+     false,
+     0,
+     "high"
+    ],
+    [
+     12,
+     "php.object.query",
+     "constant",
+     false,
+     1,
+     "high"
+    ],
+    [
+     13,
+     "php.object.query",
+     "concatenated",
+     false,
+     0,
+     "high"
+    ],
+    [
+     14,
+     "php.laravel.statement",
+     "interpolated",
+     false,
+     0,
+     "high"
+    ],
+    [
+     15,
+     "php.laravel.statement",
+     "constant",
+     true,
+     1,
+     "high"
+    ],
+    [
+     16,
+     "php.wpdb.query",
+     "concatenated",
+     false,
+     0,
+     "high"
+    ]
+   ],
+   "sources": [
+    [
+     8,
+     "php.superglobals"
+    ],
+    [
+     11,
+     "php.superglobals"
+    ],
+    [
+     13,
+     "php.superglobals"
+    ],
+    [
+     16,
+     "php.superglobals"
+    ],
+    [
+     18,
+     "php.superglobals"
+    ]
+   ],
+   "sanitizers": [
+    [
+     11,
+     "php.cast.number"
+    ],
+    [
+     13,
+     "php.escape.string"
+    ],
+    [
+     16,
+     "php.cast.number"
+    ],
+    [
+     17,
+     "php.html.encoding"
+    ]
+   ]
+  },
+  "py/orm.py": {
+   "language": "python",
+   "status": "parsed",
+   "dynamic_constructs": {},
+   "symbols": [
+    [
+     "class",
+     "Item"
+    ],
+    [
+     "function",
+     "by_name"
+    ]
+   ],
+   "sinks": [
+    [
+     12,
+     "python.dbapi.execute",
+     "indirect",
+     false,
+     0,
+     "high"
+    ],
+    [
+     12,
+     "python.sqlalchemy.text",
+     "formatted",
+     false,
+     0,
+     "high"
+    ],
+    [
+     13,
+     "python.dbapi.execute",
+     "indirect",
+     true,
+     0,
+     "high"
+    ],
+    [
+     13,
+     "python.sqlalchemy.text",
+     "constant",
+     false,
+     1,
+     "high"
+    ],
+    [
+     14,
+     "python.django.raw",
+     "concatenated",
+     false,
+     0,
+     "high"
+    ],
+    [
+     15,
+     "python.django.raw",
+     "constant",
+     true,
+     1,
+     "high"
+    ],
+    [
+     16,
+     "python.pandas.read_sql",
+     "interpolated",
+     false,
+     0,
+     "high"
+    ]
+   ],
+   "sources": [
+    [
+     11,
+     "python.django.request"
+    ]
+   ],
+   "sanitizers": []
+  },
+  "py/views.py": {
+   "language": "python",
+   "status": "parsed",
+   "dynamic_constructs": {},
+   "symbols": [
+    [
+     "function",
+     "search"
+    ],
+    [
+     "class",
+     "Reports"
+    ],
+    [
+     "method",
+     "Reports.run"
+    ]
+   ],
+   "sinks": [
+    [
+     9,
+     "python.dbapi.execute",
+     "concatenated",
+     false,
+     0,
+     "high"
+    ],
+    [
+     10,
+     "python.dbapi.execute",
+     "interpolated",
+     false,
+     0,
+     "high"
+    ],
+    [
+     11,
+     "python.dbapi.execute",
+     "formatted",
+     false,
+     0,
+     "high"
+    ],
+    [
+     12,
+     "python.dbapi.execute",
+     "constant",
+     true,
+     1,
+     "high"
+    ],
+    [
+     13,
+     "python.dbapi.execute",
+     "constant",
+     true,
+     1,
+     "high"
+    ],
+    [
+     15,
+     "python.dbapi.execute",
+     "indirect",
+     false,
+     0,
+     "high"
+    ],
+    [
+     16,
+     "python.dbapi.execute",
+     "formatted",
+     false,
+     0,
+     "high"
+    ],
+    [
+     22,
+     "python.dbapi.execute",
+     "indirect",
+     false,
+     0,
+     "medium"
+    ]
+   ],
+   "sources": [
+    [
+     7,
+     "python.flask.request"
+    ],
+    [
+     14,
+     "python.flask.request"
+    ]
+   ],
+   "sanitizers": [
+    [
+     17,
+     "python.cast.number"
+    ]
+   ]
+  },
+  "setup.py": {
+   "language": "python",
+   "status": "parsed",
+   "dynamic_constructs": {},
+   "symbols": [],
+   "sinks": [],
+   "sources": [],
+   "sanitizers": []
+  },
+  "ts/items.controller.ts": {
+   "language": "typescript",
+   "status": "parsed",
+   "dynamic_constructs": {},
+   "symbols": [
+    [
+     "class",
+     "ItemsController"
+    ],
+    [
+     "method",
+     "ItemsController.constructor"
+    ],
+    [
+     "method",
+     "ItemsController.find"
+    ],
+    [
+     "method",
+     "ItemsController.findSafe"
+    ]
+   ],
+   "sinks": [
+    [
+     10,
+     "js.driver.query",
+     "interpolated",
+     false,
+     0,
+     "high"
+    ],
+    [
+     14,
+     "js.driver.query",
+     "constant",
+     true,
+     1,
+     "high"
+    ]
+   ],
+   "sources": [
+    [
+     9,
+     "ts.nest.decorators"
+    ]
+   ],
+   "sanitizers": []
+  }
+ },
+ "taint": {
+  "_comment": "Hand-reviewed taint verdicts for the polyglot fixture, keyed by path:line:rule.",
+  "sinks": {
+   "cs/ItemsController.cs:13:csharp.ado.command": "UNSANITIZED_FLOW",
+   "cs/ItemsController.cs:14:csharp.ado.command_text": "INCONCLUSIVE",
+   "cs/ItemsController.cs:15:csharp.ado.command_text": "NO_PATH_FOUND",
+   "cs/ItemsController.cs:16:csharp.dapper.query": "NO_PATH_FOUND",
+   "go/store.go:17:go.database_sql.query": "UNSANITIZED_FLOW",
+   "go/store.go:18:go.database_sql.query": "NO_PATH_FOUND",
+   "go/store.go:19:go.database_sql.query_context": "UNSANITIZED_FLOW",
+   "java/com/shop/ItemServlet.java:15:java.jdbc.statement": "UNSANITIZED_FLOW",
+   "java/com/shop/ItemServlet.java:16:java.jdbc.prepare": "NO_PATH_FOUND",
+   "java/com/shop/ItemServlet.java:21:java.spring.jdbctemplate": "UNSANITIZED_FLOW",
+   "java/com/shop/ItemServlet.java:22:java.spring.jdbctemplate": "NO_PATH_FOUND",
+   "js/broken.js:1:js.driver.query": "NO_PATH_FOUND",
+   "js/routes.js:9:js.driver.query": "UNSANITIZED_FLOW",
+   "js/routes.js:10:js.driver.query": "UNSANITIZED_FLOW",
+   "js/routes.js:11:js.driver.query": "NO_PATH_FOUND",
+   "js/routes.js:12:js.knex.raw": "NO_PATH_FOUND",
+   "js/routes.js:13:js.knex.raw": "UNSANITIZED_FLOW",
+   "php/legacy.php:9:php.mysqli.query_function": "UNSANITIZED_FLOW",
+   "php/legacy.php:10:php.mysqli.query_function": "UNSANITIZED_FLOW",
+   "php/legacy.php:12:php.object.query": "NO_PATH_FOUND",
+   "php/legacy.php:13:php.object.query": "MITIGATED_FLOW",
+   "php/legacy.php:14:php.laravel.statement": "UNSANITIZED_FLOW",
+   "php/legacy.php:15:php.laravel.statement": "NO_PATH_FOUND",
+   "php/legacy.php:16:php.wpdb.query": "MITIGATED_FLOW",
+   "py/orm.py:12:python.sqlalchemy.text": "UNSANITIZED_FLOW",
+   "py/orm.py:12:python.dbapi.execute": "NO_PATH_FOUND",
+   "py/orm.py:13:python.dbapi.execute": "NO_PATH_FOUND",
+   "py/orm.py:13:python.sqlalchemy.text": "NO_PATH_FOUND",
+   "py/orm.py:14:python.django.raw": "UNSANITIZED_FLOW",
+   "py/orm.py:15:python.django.raw": "NO_PATH_FOUND",
+   "py/orm.py:16:python.pandas.read_sql": "UNSANITIZED_FLOW",
+   "py/views.py:9:python.dbapi.execute": "UNSANITIZED_FLOW",
+   "py/views.py:10:python.dbapi.execute": "UNSANITIZED_FLOW",
+   "py/views.py:11:python.dbapi.execute": "UNSANITIZED_FLOW",
+   "py/views.py:12:python.dbapi.execute": "NO_PATH_FOUND",
+   "py/views.py:13:python.dbapi.execute": "NO_PATH_FOUND",
+   "py/views.py:15:python.dbapi.execute": "UNSANITIZED_FLOW",
+   "py/views.py:16:python.dbapi.execute": "UNSANITIZED_FLOW",
+   "py/views.py:22:python.dbapi.execute": "INCONCLUSIVE",
+   "ts/items.controller.ts:10:js.driver.query": "UNSANITIZED_FLOW",
+   "ts/items.controller.ts:14:js.driver.query": "NO_PATH_FOUND"
+  }
+ }
+}

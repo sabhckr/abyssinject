@@ -1,0 +1,6 @@
+198.51.100.1 - - [20/Nov/2026:10:00:01 +0000] "GET /api/products?id=1 HTTP/1.1" 200 501 "-" "Mozilla/5.0" 0.041
+198.51.100.2 - - [20/Nov/2026:10:00:02 +0000] "GET /api/products?id=2 HTTP/1.1" 200 502 "-" "Mozilla/5.0" 0.042
+198.51.100.3 - - [20/Nov/2026:10:00:03 +0000] "GET /api/products?id=3 HTTP/1.1" 200 503 "-" "Mozilla/5.0" 0.043
+198.51.100.4 - - [20/Nov/2026:10:00:04 +0000] "GET /api/products?id=4 HTTP/1.1" 200 504 "-" "Mozilla/5.0" 0.044
+198.51.100.5 - - [20/Nov/2026:10:00:05 +0000] "GET /api/products?id=5 HTTP/1.1" 200 505 "-" "Mozilla/5.0" 0.045
+garbage line that is not a log entry

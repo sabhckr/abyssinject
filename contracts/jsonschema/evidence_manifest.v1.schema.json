@@ -1,0 +1,193 @@
+{
+  "$defs": {
+    "ArtifactHash": {
+      "additionalProperties": false,
+      "properties": {
+        "algorithm": {
+          "const": "sha256",
+          "default": "sha256",
+          "title": "Algorithm",
+          "type": "string"
+        },
+        "digest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Digest",
+          "type": "string"
+        },
+        "role": {
+          "$ref": "#/$defs/HashRole"
+        },
+        "size_bytes": {
+          "minimum": 0,
+          "title": "Size Bytes",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "role",
+        "digest",
+        "size_bytes"
+      ],
+      "title": "ArtifactHash",
+      "type": "object"
+    },
+    "HashRole": {
+      "enum": [
+        "original",
+        "redacted_derivative",
+        "normalized_derivative"
+      ],
+      "title": "HashRole",
+      "type": "string"
+    },
+    "SanitizationStatus": {
+      "enum": [
+        "raw_restricted",
+        "raw_discarded",
+        "not_applicable"
+      ],
+      "title": "SanitizationStatus",
+      "type": "string"
+    },
+    "SourceType": {
+      "enum": [
+        "har",
+        "burp_xml",
+        "raw_http",
+        "proxy_log",
+        "source_directory",
+        "source_archive",
+        "git_repository",
+        "docker_export",
+        "binary",
+        "other"
+      ],
+      "title": "SourceType",
+      "type": "string"
+    }
+  },
+  "$id": "https://abyssinject.local/contracts/evidence_manifest.v1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "artifact_id": {
+      "pattern": "^art_[0-9a-f]{26}$",
+      "title": "Artifact Id",
+      "type": "string"
+    },
+    "config_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Config Hash",
+      "type": "string"
+    },
+    "contract": {
+      "const": "abyss.evidence_manifest/v1",
+      "default": "abyss.evidence_manifest/v1",
+      "title": "Contract",
+      "type": "string"
+    },
+    "hashes": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/ArtifactHash"
+      },
+      "title": "Hashes",
+      "type": "array"
+    },
+    "import_run_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Import Run Id"
+    },
+    "imported_at": {
+      "format": "date-time",
+      "title": "Imported At",
+      "type": "string"
+    },
+    "imported_by": {
+      "maxLength": 128,
+      "title": "Imported By",
+      "type": "string"
+    },
+    "media_type": {
+      "anyOf": [
+        {
+          "maxLength": 128,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Media Type"
+    },
+    "original_filename": {
+      "maxLength": 255,
+      "title": "Original Filename",
+      "type": "string"
+    },
+    "related_finding_ids": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Related Finding Ids",
+      "type": "array"
+    },
+    "sanitization_status": {
+      "$ref": "#/$defs/SanitizationStatus"
+    },
+    "sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Sha256",
+      "type": "string"
+    },
+    "size_bytes": {
+      "minimum": 0,
+      "title": "Size Bytes",
+      "type": "integer"
+    },
+    "source_commit": {
+      "anyOf": [
+        {
+          "maxLength": 64,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Source Commit"
+    },
+    "source_type": {
+      "$ref": "#/$defs/SourceType"
+    },
+    "tool_version": {
+      "title": "Tool Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "artifact_id",
+    "sha256",
+    "size_bytes",
+    "source_type",
+    "original_filename",
+    "sanitization_status",
+    "imported_at",
+    "imported_by",
+    "tool_version",
+    "config_hash"
+  ],
+  "title": "ArtifactManifest",
+  "type": "object"
+}

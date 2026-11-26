@@ -1,0 +1,670 @@
+{
+  "$defs": {
+    "CodeSite": {
+      "additionalProperties": false,
+      "properties": {
+        "column": {
+          "minimum": 1,
+          "title": "Column",
+          "type": "integer"
+        },
+        "enclosing_symbol": {
+          "anyOf": [
+            {
+              "maxLength": 1024,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Enclosing Symbol"
+        },
+        "end_byte": {
+          "minimum": 0,
+          "title": "End Byte",
+          "type": "integer"
+        },
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "line": {
+          "minimum": 1,
+          "title": "Line",
+          "type": "integer"
+        },
+        "role": {
+          "enum": [
+            "source",
+            "sanitizer"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "rule_id": {
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "start_byte": {
+          "minimum": 0,
+          "title": "Start Byte",
+          "type": "integer"
+        },
+        "text": {
+          "description": "Redacted matched expression",
+          "maxLength": 256,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "role",
+        "rule_id",
+        "kind",
+        "line",
+        "column",
+        "start_byte",
+        "end_byte",
+        "text"
+      ],
+      "title": "CodeSite",
+      "type": "object"
+    },
+    "FileCoverage": {
+      "additionalProperties": false,
+      "properties": {
+        "call_count": {
+          "minimum": 0,
+          "title": "Call Count",
+          "type": "integer"
+        },
+        "dynamic_constructs": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "description": "Reflection, eval, variable calls: places name-based matching cannot see",
+          "title": "Dynamic Constructs",
+          "type": "object"
+        },
+        "error_byte_ratio": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Error Byte Ratio",
+          "type": "number"
+        },
+        "error_bytes": {
+          "minimum": 0,
+          "title": "Error Bytes",
+          "type": "integer"
+        },
+        "error_nodes": {
+          "minimum": 0,
+          "title": "Error Nodes",
+          "type": "integer"
+        },
+        "line_count": {
+          "minimum": 0,
+          "title": "Line Count",
+          "type": "integer"
+        },
+        "missing_nodes": {
+          "minimum": 0,
+          "title": "Missing Nodes",
+          "type": "integer"
+        },
+        "node_count": {
+          "minimum": 0,
+          "title": "Node Count",
+          "type": "integer"
+        },
+        "parse_ms": {
+          "minimum": 0,
+          "title": "Parse Ms",
+          "type": "number"
+        },
+        "total_bytes": {
+          "minimum": 0,
+          "title": "Total Bytes",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "total_bytes",
+        "line_count",
+        "node_count",
+        "error_nodes",
+        "missing_nodes",
+        "error_bytes",
+        "error_byte_ratio",
+        "call_count",
+        "parse_ms"
+      ],
+      "title": "FileCoverage",
+      "type": "object"
+    },
+    "FileStatus": {
+      "enum": [
+        "parsed",
+        "partial",
+        "failed",
+        "timeout",
+        "too_complex",
+        "crashed",
+        "too_large",
+        "binary",
+        "unsupported_language"
+      ],
+      "title": "FileStatus",
+      "type": "string"
+    },
+    "FlowBlock": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minimum": 0,
+          "title": "Id",
+          "type": "integer"
+        },
+        "stmts": {
+          "default": [],
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Stmts",
+          "type": "array"
+        },
+        "succ": {
+          "default": [],
+          "items": {
+            "type": "integer"
+          },
+          "title": "Succ",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "FlowBlock",
+      "type": "object"
+    },
+    "FlowParam": {
+      "additionalProperties": false,
+      "properties": {
+        "marks": {
+          "default": [],
+          "items": {
+            "maxItems": 4,
+            "minItems": 4,
+            "prefixItems": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "type": "array"
+          },
+          "title": "Marks",
+          "type": "array"
+        },
+        "name": {
+          "maxLength": 256,
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "FlowParam",
+      "type": "object"
+    },
+    "FunctionFlow": {
+      "additionalProperties": false,
+      "description": "A callable's control-flow graph with IR statements (``abyss.source_extraction/v1``).",
+      "properties": {
+        "anonymous": {
+          "default": false,
+          "title": "Anonymous",
+          "type": "boolean"
+        },
+        "blocks": {
+          "items": {
+            "$ref": "#/$defs/FlowBlock"
+          },
+          "minItems": 2,
+          "title": "Blocks",
+          "type": "array"
+        },
+        "end_byte": {
+          "minimum": 0,
+          "title": "End Byte",
+          "type": "integer"
+        },
+        "end_line": {
+          "minimum": 1,
+          "title": "End Line",
+          "type": "integer"
+        },
+        "entry": {
+          "default": 0,
+          "title": "Entry",
+          "type": "integer"
+        },
+        "exit": {
+          "default": 1,
+          "title": "Exit",
+          "type": "integer"
+        },
+        "implicit_receiver": {
+          "default": false,
+          "title": "Implicit Receiver",
+          "type": "boolean"
+        },
+        "kind": {
+          "enum": [
+            "module",
+            "function",
+            "method",
+            "constructor"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 256,
+          "title": "Name",
+          "type": "string"
+        },
+        "params": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/FlowParam"
+          },
+          "title": "Params",
+          "type": "array"
+        },
+        "qualified_name": {
+          "maxLength": 1024,
+          "title": "Qualified Name",
+          "type": "string"
+        },
+        "start_byte": {
+          "minimum": 0,
+          "title": "Start Byte",
+          "type": "integer"
+        },
+        "start_line": {
+          "minimum": 1,
+          "title": "Start Line",
+          "type": "integer"
+        },
+        "truncated": {
+          "default": false,
+          "title": "Truncated",
+          "type": "boolean"
+        },
+        "truncation_reason": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Truncation Reason"
+        }
+      },
+      "required": [
+        "kind",
+        "name",
+        "qualified_name",
+        "start_line",
+        "end_line",
+        "start_byte",
+        "end_byte",
+        "blocks"
+      ],
+      "title": "FunctionFlow",
+      "type": "object"
+    },
+    "Language": {
+      "enum": [
+        "python",
+        "javascript",
+        "typescript",
+        "php",
+        "java",
+        "go",
+        "csharp"
+      ],
+      "title": "Language",
+      "type": "string"
+    },
+    "QueryConstruction": {
+      "description": "How the query argument of a SQL API call is built, judged from syntax alone.",
+      "enum": [
+        "constant",
+        "interpolated",
+        "concatenated",
+        "formatted",
+        "indirect"
+      ],
+      "title": "QueryConstruction",
+      "type": "string"
+    },
+    "SinkSite": {
+      "additionalProperties": false,
+      "properties": {
+        "api": {
+          "title": "Api",
+          "type": "string"
+        },
+        "bound_parameters": {
+          "title": "Bound Parameters",
+          "type": "boolean"
+        },
+        "callee": {
+          "maxLength": 256,
+          "title": "Callee",
+          "type": "string"
+        },
+        "column": {
+          "minimum": 1,
+          "title": "Column",
+          "type": "integer"
+        },
+        "enclosing_symbol": {
+          "anyOf": [
+            {
+              "maxLength": 1024,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Enclosing Symbol"
+        },
+        "end_byte": {
+          "minimum": 0,
+          "title": "End Byte",
+          "type": "integer"
+        },
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "line": {
+          "minimum": 1,
+          "title": "Line",
+          "type": "integer"
+        },
+        "match_confidence": {
+          "enum": [
+            "high",
+            "medium"
+          ],
+          "title": "Match Confidence",
+          "type": "string"
+        },
+        "match_reasons": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Match Reasons",
+          "type": "array"
+        },
+        "placeholder_count": {
+          "minimum": 0,
+          "title": "Placeholder Count",
+          "type": "integer"
+        },
+        "query_construction": {
+          "$ref": "#/$defs/QueryConstruction"
+        },
+        "rule_id": {
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "snippet": {
+          "description": "Redacted source line",
+          "maxLength": 400,
+          "title": "Snippet",
+          "type": "string"
+        },
+        "start_byte": {
+          "minimum": 0,
+          "title": "Start Byte",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "rule_id",
+        "api",
+        "kind",
+        "callee",
+        "line",
+        "column",
+        "start_byte",
+        "end_byte",
+        "query_construction",
+        "bound_parameters",
+        "placeholder_count",
+        "match_confidence",
+        "snippet"
+      ],
+      "title": "SinkSite",
+      "type": "object"
+    },
+    "SymbolRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "end_byte": {
+          "minimum": 0,
+          "title": "End Byte",
+          "type": "integer"
+        },
+        "end_line": {
+          "minimum": 1,
+          "title": "End Line",
+          "type": "integer"
+        },
+        "kind": {
+          "enum": [
+            "function",
+            "method",
+            "constructor",
+            "class",
+            "interface",
+            "struct",
+            "enum",
+            "trait",
+            "record",
+            "type",
+            "namespace"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 256,
+          "title": "Name",
+          "type": "string"
+        },
+        "parameters": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Parameters",
+          "type": "array"
+        },
+        "qualified_name": {
+          "maxLength": 1024,
+          "title": "Qualified Name",
+          "type": "string"
+        },
+        "start_byte": {
+          "minimum": 0,
+          "title": "Start Byte",
+          "type": "integer"
+        },
+        "start_line": {
+          "minimum": 1,
+          "title": "Start Line",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "kind",
+        "name",
+        "qualified_name",
+        "start_line",
+        "end_line",
+        "start_byte",
+        "end_byte"
+      ],
+      "title": "SymbolRecord",
+      "type": "object"
+    }
+  },
+  "$id": "https://abyssinject.local/contracts/source_extraction.v1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "adapter": {
+      "title": "Adapter",
+      "type": "string"
+    },
+    "adapter_version": {
+      "title": "Adapter Version",
+      "type": "string"
+    },
+    "contract": {
+      "const": "abyss.source_extraction/v1",
+      "default": "abyss.source_extraction/v1",
+      "title": "Contract",
+      "type": "string"
+    },
+    "coverage": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FileCoverage"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "flow_ir_version": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Flow Ir Version"
+    },
+    "functions": {
+      "default": [],
+      "description": "Control-flow graphs with IR (milestone 4); empty when not built",
+      "items": {
+        "$ref": "#/$defs/FunctionFlow"
+      },
+      "title": "Functions",
+      "type": "array"
+    },
+    "grammar_version": {
+      "title": "Grammar Version",
+      "type": "string"
+    },
+    "imports": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Imports",
+      "type": "array"
+    },
+    "index": {
+      "minimum": 0,
+      "title": "Index",
+      "type": "integer"
+    },
+    "language": {
+      "$ref": "#/$defs/Language"
+    },
+    "path": {
+      "maxLength": 4096,
+      "title": "Path",
+      "type": "string"
+    },
+    "sinks": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/SinkSite"
+      },
+      "title": "Sinks",
+      "type": "array"
+    },
+    "sites": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/CodeSite"
+      },
+      "title": "Sites",
+      "type": "array"
+    },
+    "status": {
+      "$ref": "#/$defs/FileStatus"
+    },
+    "symbols": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/SymbolRecord"
+      },
+      "title": "Symbols",
+      "type": "array"
+    },
+    "warnings": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+    }
+  },
+  "required": [
+    "index",
+    "path",
+    "language",
+    "adapter",
+    "adapter_version",
+    "grammar_version",
+    "status"
+  ],
+  "title": "SourceExtraction",
+  "type": "object"
+}

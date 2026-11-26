@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "comment": "Fragments that naturally occurring error responses contain. Shared by the Python normalizer and the Go ingester (RE2/Python-ASCII subset). A match is an observation, never proof of SQL injection.",
+  "signatures": [
+    {"id": "mysql_syntax", "family": "mysql", "category": "sql_syntax", "pattern": "You have an error in your SQL syntax"},
+    {"id": "mysql_php_warning", "family": "mysql", "category": "database_driver", "pattern": "Warning: mysqli?_[a-z_]{2,40}\\("},
+    {"id": "mysql_driver", "family": "mysql", "category": "database_driver", "pattern": "mysqli_sql_exception|MySqlException|com\\.mysql\\.jdbc|MySQLSyntaxErrorException"},
+    {"id": "postgres_syntax", "family": "postgresql", "category": "sql_syntax", "pattern": "syntax error at or near|unterminated quoted string at or near"},
+    {"id": "postgres_driver", "family": "postgresql", "category": "database_driver", "pattern": "pg_query\\(\\)|PSQLException|org\\.postgresql\\.util|psycopg2?\\.errors"},
+    {"id": "mssql_syntax", "family": "mssql", "category": "sql_syntax", "pattern": "Unclosed quotation mark after the character string|Incorrect syntax near"},
+    {"id": "mssql_driver", "family": "mssql", "category": "database_driver", "pattern": "Microsoft OLE DB Provider for SQL Server|System\\.Data\\.SqlClient|Microsoft\\.Data\\.SqlClient"},
+    {"id": "oracle_error", "family": "oracle", "category": "database_driver", "pattern": "\\bORA-[0-9]{5}\\b"},
+    {"id": "oracle_syntax", "family": "oracle", "category": "sql_syntax", "pattern": "quoted string not properly terminated|SQL command not properly ended"},
+    {"id": "sqlite_syntax", "family": "sqlite", "category": "sql_syntax", "pattern": "near \"[^\"]{1,40}\": syntax error|unrecognized token: "},
+    {"id": "sqlite_driver", "family": "sqlite", "category": "database_driver", "pattern": "SQLITE_ERROR|sqlite3\\.OperationalError|SQLiteException"},
+    {"id": "jdbc_driver", "family": "jdbc", "category": "database_driver", "pattern": "java\\.sql\\.SQLException|SQLSyntaxErrorException"},
+    {"id": "odbc_driver", "family": "odbc", "category": "database_driver", "pattern": "\\[ODBC [A-Za-z ]{0,40}Driver\\]|ODBC SQL Server Driver"},
+    {"id": "pdo_driver", "family": "php_pdo", "category": "database_driver", "pattern": "PDOException|SQLSTATE\\[[0-9A-Z]{5}\\]"},
+    {"id": "orm_error", "family": "orm", "category": "orm", "pattern": "SequelizeDatabaseError|ActiveRecord::StatementInvalid|django\\.db\\.utils\\.[A-Za-z]{1,40}Error|sqlalchemy\\.exc\\.[A-Za-z]{1,40}Error|org\\.hibernate\\.[A-Za-z.]{1,80}Exception"},
+    {"id": "generic_sql_syntax", "family": "generic", "category": "sql_syntax", "pattern": "(?i)error in your sql syntax|sql syntax error|invalid sql statement"},
+    {"id": "python_traceback", "family": "python", "category": "stack_trace", "pattern": "Traceback \\(most recent call last\\)"},
+    {"id": "java_stack_trace", "family": "java", "category": "stack_trace", "pattern": "\\bat [A-Za-z0-9_.$]{1,200}\\([A-Za-z0-9_]{1,100}\\.java:[0-9]{1,6}\\)"},
+    {"id": "dotnet_stack_trace", "family": "dotnet", "category": "stack_trace", "pattern": "Server Error in '[^']{0,100}' Application|System\\.[A-Za-z]{1,40}Exception:"},
+    {"id": "php_fatal", "family": "php", "category": "generic_error", "pattern": "(?:Fatal error|Parse error|Warning)</b>: |PHP (?:Fatal error|Warning):"}
+  ]
+}

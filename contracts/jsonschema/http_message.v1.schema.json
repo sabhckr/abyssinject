@@ -1,0 +1,830 @@
+{
+  "$defs": {
+    "ErrorSignatureMatch": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "enum": [
+            "sql_syntax",
+            "database_driver",
+            "orm",
+            "stack_trace",
+            "generic_error"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "excerpt": {
+          "description": "Redacted context around the fragment",
+          "maxLength": 400,
+          "title": "Excerpt",
+          "type": "string"
+        },
+        "family": {
+          "description": "DBMS or framework family the fragment is typical of",
+          "maxLength": 64,
+          "title": "Family",
+          "type": "string"
+        },
+        "signature_id": {
+          "maxLength": 64,
+          "title": "Signature Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "signature_id",
+        "family",
+        "category",
+        "excerpt"
+      ],
+      "title": "ErrorSignatureMatch",
+      "type": "object"
+    },
+    "HttpHeader": {
+      "additionalProperties": false,
+      "properties": {
+        "fingerprint": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{16}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fingerprint"
+        },
+        "name": {
+          "maxLength": 256,
+          "title": "Name",
+          "type": "string"
+        },
+        "redacted": {
+          "default": false,
+          "title": "Redacted",
+          "type": "boolean"
+        },
+        "value_display": {
+          "title": "Value Display",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "value_display"
+      ],
+      "title": "HttpHeader",
+      "type": "object"
+    },
+    "HttpParameter": {
+      "additionalProperties": false,
+      "properties": {
+        "encoding": {
+          "$ref": "#/$defs/ValueEncoding",
+          "default": "none"
+        },
+        "fingerprint": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{16}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fingerprint"
+        },
+        "json_path": {
+          "anyOf": [
+            {
+              "maxLength": 1024,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Json Path"
+        },
+        "location": {
+          "$ref": "#/$defs/ParameterLocation"
+        },
+        "name": {
+          "maxLength": 1024,
+          "title": "Name",
+          "type": "string"
+        },
+        "occurrence": {
+          "description": "0 for the first occurrence of a name, 1+ for duplicates",
+          "minimum": 0,
+          "title": "Occurrence",
+          "type": "integer"
+        },
+        "position": {
+          "description": "Order among parameters in the same location",
+          "minimum": 0,
+          "title": "Position",
+          "type": "integer"
+        },
+        "redacted": {
+          "default": false,
+          "title": "Redacted",
+          "type": "boolean"
+        },
+        "traits": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ValueTrait"
+          },
+          "title": "Traits",
+          "type": "array"
+        },
+        "value_category": {
+          "$ref": "#/$defs/ValueCategory"
+        },
+        "value_display": {
+          "title": "Value Display",
+          "type": "string"
+        },
+        "value_length": {
+          "minimum": 0,
+          "title": "Value Length",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "name",
+        "location",
+        "position",
+        "occurrence",
+        "value_display",
+        "value_category",
+        "value_length"
+      ],
+      "title": "HttpParameter",
+      "type": "object"
+    },
+    "HttpRequestInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "body_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Body Sha256"
+        },
+        "body_size": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Body Size",
+          "type": "integer"
+        },
+        "content_type": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Content Type"
+        },
+        "headers": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/HttpHeader"
+          },
+          "title": "Headers",
+          "type": "array"
+        },
+        "host": {
+          "maxLength": 255,
+          "minLength": 1,
+          "title": "Host",
+          "type": "string"
+        },
+        "http_version": {
+          "anyOf": [
+            {
+              "maxLength": 16,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Http Version"
+        },
+        "method": {
+          "pattern": "^[A-Z][A-Z0-9_-]{0,31}$",
+          "title": "Method",
+          "type": "string"
+        },
+        "parameters": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/HttpParameter"
+          },
+          "title": "Parameters",
+          "type": "array"
+        },
+        "path": {
+          "maxLength": 8192,
+          "title": "Path",
+          "type": "string"
+        },
+        "port": {
+          "maximum": 65535,
+          "minimum": 1,
+          "title": "Port",
+          "type": "integer"
+        },
+        "scheme": {
+          "enum": [
+            "http",
+            "https"
+          ],
+          "title": "Scheme",
+          "type": "string"
+        }
+      },
+      "required": [
+        "method",
+        "scheme",
+        "host",
+        "port",
+        "path"
+      ],
+      "title": "HttpRequestInfo",
+      "type": "object"
+    },
+    "HttpResponseInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "body_available": {
+          "default": false,
+          "title": "Body Available",
+          "type": "boolean"
+        },
+        "body_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Body Sha256"
+        },
+        "body_size": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Body Size",
+          "type": "integer"
+        },
+        "content_type": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Content Type"
+        },
+        "error_signatures": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ErrorSignatureMatch"
+          },
+          "title": "Error Signatures",
+          "type": "array"
+        },
+        "headers": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/HttpHeader"
+          },
+          "title": "Headers",
+          "type": "array"
+        },
+        "http_version": {
+          "anyOf": [
+            {
+              "maxLength": 16,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Http Version"
+        },
+        "status": {
+          "maximum": 999,
+          "minimum": 0,
+          "title": "Status",
+          "type": "integer"
+        },
+        "status_text": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status Text"
+        },
+        "structure": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ResponseStructure"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "HttpResponseInfo",
+      "type": "object"
+    },
+    "HttpTiming": {
+      "additionalProperties": false,
+      "description": "Timings in milliseconds; ``None`` means unavailable (HAR uses -1).",
+      "properties": {
+        "blocked_ms": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Blocked Ms"
+        },
+        "connect_ms": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Connect Ms"
+        },
+        "dns_ms": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dns Ms"
+        },
+        "receive_ms": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Receive Ms"
+        },
+        "send_ms": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Send Ms"
+        },
+        "server_timing": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ServerTimingEntry"
+          },
+          "title": "Server Timing",
+          "type": "array"
+        },
+        "ssl_ms": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ssl Ms"
+        },
+        "total_ms": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Total Ms"
+        },
+        "wait_ms": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Wait Ms"
+        }
+      },
+      "title": "HttpTiming",
+      "type": "object"
+    },
+    "ParameterLocation": {
+      "enum": [
+        "query",
+        "form",
+        "json",
+        "multipart",
+        "path",
+        "cookie"
+      ],
+      "title": "ParameterLocation",
+      "type": "string"
+    },
+    "RedactionSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "applied": {
+          "title": "Applied",
+          "type": "boolean"
+        },
+        "counts": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Counts",
+          "type": "object"
+        }
+      },
+      "required": [
+        "applied"
+      ],
+      "title": "RedactionSummary",
+      "type": "object"
+    },
+    "ResponseStructure": {
+      "additionalProperties": false,
+      "properties": {
+        "depth": {
+          "minimum": 0,
+          "title": "Depth",
+          "type": "integer"
+        },
+        "element_count": {
+          "minimum": 0,
+          "title": "Element Count",
+          "type": "integer"
+        },
+        "fingerprint": {
+          "description": "Hash of the structural skeleton",
+          "pattern": "^[0-9a-f]{16}$",
+          "title": "Fingerprint",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "empty",
+            "html",
+            "json",
+            "xml",
+            "text",
+            "binary"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "title_fingerprint": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{16}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title Fingerprint"
+        }
+      },
+      "required": [
+        "kind",
+        "fingerprint",
+        "element_count",
+        "depth"
+      ],
+      "title": "ResponseStructure",
+      "type": "object"
+    },
+    "ServerTimingEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "duration_ms": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Duration Ms"
+        },
+        "name": {
+          "maxLength": 128,
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "ServerTimingEntry",
+      "type": "object"
+    },
+    "SourceFormat": {
+      "enum": [
+        "har",
+        "burp_xml",
+        "raw_http",
+        "proxy_log"
+      ],
+      "title": "SourceFormat",
+      "type": "string"
+    },
+    "ValueCategory": {
+      "enum": [
+        "empty",
+        "integer",
+        "decimal",
+        "boolean",
+        "uuid",
+        "hex",
+        "base64",
+        "date",
+        "datetime",
+        "email",
+        "url",
+        "path",
+        "json",
+        "alpha",
+        "alphanumeric",
+        "text",
+        "binary",
+        "null",
+        "array",
+        "object"
+      ],
+      "title": "ValueCategory",
+      "type": "string"
+    },
+    "ValueEncoding": {
+      "enum": [
+        "none",
+        "url",
+        "double_url",
+        "html_entity",
+        "unicode_escape"
+      ],
+      "title": "ValueEncoding",
+      "type": "string"
+    },
+    "ValueTrait": {
+      "description": "Character-level traits of a naturally observed value (never generated).",
+      "enum": [
+        "single_quote",
+        "double_quote",
+        "backslash",
+        "semicolon",
+        "sql_comment_sequence",
+        "parenthesis",
+        "whitespace",
+        "non_ascii",
+        "control_character",
+        "null_byte",
+        "leading_zero",
+        "negative_number",
+        "very_long"
+      ],
+      "title": "ValueTrait",
+      "type": "string"
+    }
+  },
+  "$id": "https://abyssinject.local/contracts/http_message.v1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "artifact_id": {
+      "pattern": "^art_[0-9a-f]{26}$",
+      "title": "Artifact Id",
+      "type": "string"
+    },
+    "connection_id": {
+      "anyOf": [
+        {
+          "maxLength": 128,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Connection Id"
+    },
+    "contract": {
+      "const": "abyss.http_message/v1",
+      "default": "abyss.http_message/v1",
+      "title": "Contract",
+      "type": "string"
+    },
+    "message_id": {
+      "pattern": "^msg_[0-9a-f]{26}$",
+      "title": "Message Id",
+      "type": "string"
+    },
+    "redaction": {
+      "$ref": "#/$defs/RedactionSummary"
+    },
+    "request": {
+      "$ref": "#/$defs/HttpRequestInfo"
+    },
+    "response": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/HttpResponseInfo"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "server_address": {
+      "anyOf": [
+        {
+          "maxLength": 64,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Server Address"
+    },
+    "session_fingerprint": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{16}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Session Fingerprint"
+    },
+    "source_format": {
+      "$ref": "#/$defs/SourceFormat"
+    },
+    "source_index": {
+      "minimum": 0,
+      "title": "Source Index",
+      "type": "integer"
+    },
+    "started_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Started At"
+    },
+    "timing": {
+      "$ref": "#/$defs/HttpTiming",
+      "default": {
+        "blocked_ms": null,
+        "connect_ms": null,
+        "dns_ms": null,
+        "receive_ms": null,
+        "send_ms": null,
+        "server_timing": [],
+        "ssl_ms": null,
+        "total_ms": null,
+        "wait_ms": null
+      }
+    },
+    "warnings": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+    }
+  },
+  "required": [
+    "message_id",
+    "artifact_id",
+    "source_format",
+    "source_index",
+    "request",
+    "redaction"
+  ],
+  "title": "NormalizedHttpMessage",
+  "type": "object"
+}

@@ -1,0 +1,233 @@
+{
+  "$defs": {
+    "Severity": {
+      "enum": [
+        "error",
+        "warning",
+        "info"
+      ],
+      "title": "Severity",
+      "type": "string"
+    },
+    "VerificationIssue": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "pattern": "^[a-z_]+\\.[a-z_]+$",
+          "title": "Code",
+          "type": "string"
+        },
+        "details": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Details",
+          "type": "object"
+        },
+        "message": {
+          "maxLength": 1000,
+          "title": "Message",
+          "type": "string"
+        },
+        "severity": {
+          "$ref": "#/$defs/Severity"
+        },
+        "subject_id": {
+          "maxLength": 200,
+          "title": "Subject Id",
+          "type": "string"
+        },
+        "subject_type": {
+          "maxLength": 48,
+          "title": "Subject Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "severity",
+        "subject_type",
+        "subject_id",
+        "message"
+      ],
+      "title": "VerificationIssue",
+      "type": "object"
+    },
+    "VerificationStatus": {
+      "enum": [
+        "verified",
+        "verified_with_warnings",
+        "failed"
+      ],
+      "title": "VerificationStatus",
+      "type": "string"
+    }
+  },
+  "$id": "https://abyssinject.local/contracts/evidence_verification.v1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "against_set_digest": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Against Set Digest"
+    },
+    "artifact_count": {
+      "minimum": 0,
+      "title": "Artifact Count",
+      "type": "integer"
+    },
+    "artifact_ids": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Artifact Ids",
+      "type": "array"
+    },
+    "audit_head_hash": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Audit Head Hash"
+    },
+    "bytes_hashed": {
+      "minimum": 0,
+      "title": "Bytes Hashed",
+      "type": "integer"
+    },
+    "checks": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "description": "Objects checked per check family",
+      "title": "Checks",
+      "type": "object"
+    },
+    "config_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Config Hash",
+      "type": "string"
+    },
+    "contract": {
+      "const": "abyss.evidence_verification/v1",
+      "default": "abyss.evidence_verification/v1",
+      "title": "Contract",
+      "type": "string"
+    },
+    "engine_version": {
+      "title": "Engine Version",
+      "type": "string"
+    },
+    "evidence_root": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Evidence Root",
+      "type": "string"
+    },
+    "finished_at": {
+      "format": "date-time",
+      "title": "Finished At",
+      "type": "string"
+    },
+    "integrity_scope": {
+      "default": "A matching SHA-256 shows that the stored bytes are the bytes recorded at import. It does not prove that the original capture is truthful, complete or authentic.",
+      "title": "Integrity Scope",
+      "type": "string"
+    },
+    "issue_counts": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "propertyNames": {
+        "$ref": "#/$defs/Severity"
+      },
+      "title": "Issue Counts",
+      "type": "object"
+    },
+    "issues": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/VerificationIssue"
+      },
+      "title": "Issues",
+      "type": "array"
+    },
+    "issues_truncated": {
+      "default": false,
+      "title": "Issues Truncated",
+      "type": "boolean"
+    },
+    "run_id": {
+      "title": "Run Id",
+      "type": "string"
+    },
+    "scope": {
+      "enum": [
+        "all",
+        "artifacts"
+      ],
+      "title": "Scope",
+      "type": "string"
+    },
+    "started_at": {
+      "format": "date-time",
+      "title": "Started At",
+      "type": "string"
+    },
+    "status": {
+      "$ref": "#/$defs/VerificationStatus"
+    },
+    "verification_id": {
+      "title": "Verification Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "verification_id",
+    "run_id",
+    "status",
+    "scope",
+    "started_at",
+    "finished_at",
+    "checks",
+    "bytes_hashed",
+    "issue_counts",
+    "evidence_root",
+    "artifact_count",
+    "engine_version",
+    "config_hash"
+  ],
+  "title": "VerificationReport",
+  "type": "object"
+}

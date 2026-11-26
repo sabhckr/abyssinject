@@ -1,0 +1,277 @@
+{
+  "$defs": {
+    "ConfidenceFactor": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "rationale": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        },
+        "weight": {
+          "maximum": 1.0,
+          "minimum": -1.0,
+          "title": "Weight",
+          "type": "number"
+        }
+      },
+      "required": [
+        "name",
+        "weight",
+        "rationale"
+      ],
+      "title": "ConfidenceFactor",
+      "type": "object"
+    },
+    "ConfidenceLevel": {
+      "enum": [
+        "LOW",
+        "MEDIUM",
+        "HIGH"
+      ],
+      "title": "ConfidenceLevel",
+      "type": "string"
+    },
+    "CorrelationLink": {
+      "additionalProperties": false,
+      "properties": {
+        "reasons": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Reasons",
+          "type": "array"
+        },
+        "source_id": {
+          "maxLength": 64,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "strength": {
+          "$ref": "#/$defs/LinkStrength"
+        },
+        "target_id": {
+          "maxLength": 64,
+          "title": "Target Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_id",
+        "target_id",
+        "strength",
+        "reasons"
+      ],
+      "title": "CorrelationLink",
+      "type": "object"
+    },
+    "CorrelationMember": {
+      "additionalProperties": false,
+      "properties": {
+        "classification": {
+          "description": "As recorded by its engine",
+          "maxLength": 32,
+          "title": "Classification",
+          "type": "string"
+        },
+        "finding_id": {
+          "maxLength": 64,
+          "title": "Finding Id",
+          "type": "string"
+        },
+        "finding_type": {
+          "enum": [
+            "structural_anomaly",
+            "source_finding",
+            "statistical_result"
+          ],
+          "title": "Finding Type",
+          "type": "string"
+        },
+        "module": {
+          "$ref": "#/$defs/CorrelationModule"
+        },
+        "review_status": {
+          "anyOf": [
+            {
+              "maxLength": 32,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Review Status"
+        },
+        "summary": {
+          "maxLength": 500,
+          "title": "Summary",
+          "type": "string"
+        },
+        "weight": {
+          "description": "Contribution to the group priority",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Weight",
+          "type": "number"
+        }
+      },
+      "required": [
+        "finding_type",
+        "finding_id",
+        "module",
+        "classification",
+        "summary",
+        "weight"
+      ],
+      "title": "CorrelationMember",
+      "type": "object"
+    },
+    "CorrelationModule": {
+      "enum": [
+        "passive",
+        "whitebox",
+        "forensics"
+      ],
+      "title": "CorrelationModule",
+      "type": "string"
+    },
+    "LinkStrength": {
+      "enum": [
+        "weak",
+        "moderate",
+        "strong"
+      ],
+      "title": "LinkStrength",
+      "type": "string"
+    }
+  },
+  "$id": "https://abyssinject.local/contracts/correlation_group.v1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "alternative_explanations": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Alternative Explanations",
+      "type": "array"
+    },
+    "config_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Config Hash",
+      "type": "string"
+    },
+    "contract": {
+      "const": "abyss.correlation_group/v1",
+      "default": "abyss.correlation_group/v1",
+      "title": "Contract",
+      "type": "string"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "engine_version": {
+      "title": "Engine Version",
+      "type": "string"
+    },
+    "group_id": {
+      "title": "Group Id",
+      "type": "string"
+    },
+    "limitations": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Limitations",
+      "type": "array"
+    },
+    "links": {
+      "items": {
+        "$ref": "#/$defs/CorrelationLink"
+      },
+      "minItems": 1,
+      "title": "Links",
+      "type": "array"
+    },
+    "links_total": {
+      "minimum": 1,
+      "title": "Links Total",
+      "type": "integer"
+    },
+    "members": {
+      "items": {
+        "$ref": "#/$defs/CorrelationMember"
+      },
+      "minItems": 2,
+      "title": "Members",
+      "type": "array"
+    },
+    "modules": {
+      "items": {
+        "$ref": "#/$defs/CorrelationModule"
+      },
+      "minItems": 1,
+      "title": "Modules",
+      "type": "array"
+    },
+    "priority_factors": {
+      "items": {
+        "$ref": "#/$defs/ConfidenceFactor"
+      },
+      "minItems": 1,
+      "title": "Priority Factors",
+      "type": "array"
+    },
+    "priority_level": {
+      "$ref": "#/$defs/ConfidenceLevel"
+    },
+    "priority_score": {
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Priority Score",
+      "type": "number"
+    },
+    "rationale": {
+      "maxLength": 4000,
+      "title": "Rationale",
+      "type": "string"
+    },
+    "run_id": {
+      "title": "Run Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "group_id",
+    "run_id",
+    "modules",
+    "members",
+    "links",
+    "links_total",
+    "priority_score",
+    "priority_level",
+    "priority_factors",
+    "rationale",
+    "alternative_explanations",
+    "limitations",
+    "engine_version",
+    "config_hash",
+    "created_at"
+  ],
+  "title": "CorrelationGroupDocument",
+  "type": "object"
+}

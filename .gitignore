@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+# Workspaces hold evidence, keys and databases: never commit them.
+.abyss/
+*.db
+*.db-wal
+*.db-shm
+ingest/bin/
+.abyss-demo/
+examples/*/report/
+.DS_Store

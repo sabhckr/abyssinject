@@ -1,0 +1,129 @@
+{
+  "version": 2,
+  "comment": "Shared by the Python normalizer and the Go ingester. Patterns use the RE2/Python-ASCII common subset: no lookaround, no backreferences. Every pattern must stay linear-time in Python's backtracking engine as well (tests/security/test_resource_limits.py).",
+  "name_normalization": "lowercase, then remove every character outside [a-z0-9]",
+  "sensitive_name_substrings": [
+    "password",
+    "passwd",
+    "passphrase",
+    "secret",
+    "token",
+    "apikey",
+    "accesskey",
+    "privatekey",
+    "credential",
+    "signature",
+    "session",
+    "cookie",
+    "csrf",
+    "xsrf",
+    "authorization",
+    "bearer",
+    "jwt",
+    "otp",
+    "ssn",
+    "cvv",
+    "cardnumber",
+    "creditcard",
+    "email",
+    "phone",
+    "username",
+    "firstname",
+    "lastname",
+    "fullname",
+    "birthdate",
+    "authkey",
+    "subscriptionkey",
+    "accountkey",
+    "masterkey",
+    "signingkey",
+    "encryptionkey",
+    "licensekey",
+    "clientkey",
+    "appkey",
+    "privkey"
+  ],
+  "sensitive_name_exact": [
+    "auth",
+    "sid",
+    "pwd",
+    "pass",
+    "pin",
+    "key",
+    "code",
+    "sig",
+    "jsessionid",
+    "phpsessid",
+    "aspsessionid",
+    "connectsid",
+    "refresh",
+    "assertion",
+    "samlresponse",
+    "ticket",
+    "login",
+    "dob",
+    "mobile"
+  ],
+  "always_redacted_locations": [
+    "cookie"
+  ],
+  "value_patterns": [
+    {
+      "kind": "private_key",
+      "pattern": "-----BEGIN [A-Z ]{0,40}PRIVATE KEY-----(?:[A-Za-z0-9+/=:,. \\t\\r\\n]|-[A-Za-z0-9+/=:,. \\t\\r\\n])*?-----END [A-Z ]{0,40}PRIVATE KEY-----"
+    },
+    {
+      "kind": "jwt",
+      "pattern": "(?:^|[^A-Za-z0-9_-])(eyJ[A-Za-z0-9_-]{5,}\\.eyJ[A-Za-z0-9_-]{5,}\\.[A-Za-z0-9_-]*)",
+      "group": 1
+    },
+    {
+      "kind": "bearer_token",
+      "pattern": "(?i)bearer[ \\t]+[A-Za-z0-9._~+/=-]{8,}"
+    },
+    {
+      "kind": "basic_auth",
+      "pattern": "(?i)basic[ \\t]+[A-Za-z0-9+/=]{8,}"
+    },
+    {
+      "kind": "aws_access_key",
+      "pattern": "\\b(?:AKIA|ASIA)[0-9A-Z]{16}\\b"
+    },
+    {
+      "kind": "github_token",
+      "pattern": "\\bgh[pousr]_[A-Za-z0-9]{36,255}\\b"
+    },
+    {
+      "kind": "slack_token",
+      "pattern": "\\bxox[abposr]-[A-Za-z0-9-]{10,255}\\b"
+    },
+    {
+      "kind": "google_api_key",
+      "pattern": "\\bAIza[0-9A-Za-z_-]{35}\\b"
+    },
+    {
+      "kind": "credential_assignment",
+      "pattern": "(?i)(?:password|passwd|pwd|secret|token|api[_-]?key|session[_-]?id|auth[_-]?key)[\"']?[ \\t]*[:=][ \\t]*[\"']?([^ \\t\\r\\n\"'&,;<>]{1,256})",
+      "group": 1
+    },
+    {
+      "kind": "email",
+      "pattern": "[A-Za-z0-9._%+-]{1,64}@[A-Za-z0-9-]{1,63}(?:\\.[A-Za-z0-9-]{1,63}){0,8}\\.[A-Za-z]{2,24}",
+      "setting": "redact_emails"
+    },
+    {
+      "kind": "us_ssn",
+      "pattern": "\\b[0-9]{3}-[0-9]{2}-[0-9]{4}\\b"
+    },
+    {
+      "kind": "payment_card",
+      "pattern": "\\b[0-9](?:[ -]?[0-9]){12,18}\\b",
+      "validator": "luhn"
+    },
+    {
+      "kind": "ipv4_address",
+      "pattern": "\\b(?:[0-9]{1,3}\\.){3}[0-9]{1,3}\\b",
+      "setting": "redact_ip_addresses"
+    }
+  ]
+}
