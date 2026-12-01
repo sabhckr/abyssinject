@@ -198,3 +198,30 @@ def test_sanitized_filenames_are_one_safe_component(raw: str) -> None:
     if raw.startswith(("../", "..\\")):
         with pytest.raises(ArchiveSafetyError):
             safe_member_path(raw)
+
+
+def test_collision_key_does_not_depend_on_the_filesystem() -> None:
+    # The NFC/NFD pair above is refused on macOS by APFS itself; this checks the code refuses it
+    # everywhere (it extracted on Linux before the key was normalised).
+    from pathlib import PurePosixPath
+
+    from abyssinject.core.safe_fs import member_collision_key
+
+    nfc, nfd = PurePosixPath("caf\u00e9.py"), PurePosixPath("cafe\u0301.py")
+    assert member_collision_key(nfc) == member_collision_key(nfd)
+    key = member_collision_key
+    assert key(PurePosixPath("A/B.py")) == key(PurePosixPath("a/b.py"))
+    assert key(PurePosixPath("a.py")) != key(PurePosixPath("b.py"))
+
+
+def test_depth_and_length_limits_do_not_depend_on_the_filesystem() -> None:
+    # 2,000 levels is ~4 KiB: refused by macOS path limits but extractable on Linux before the fix.
+    from abyssinject.core.safe_fs import safe_member_path
+
+    with pytest.raises(ArchiveSafetyError, match="too deep or too long"):
+        safe_member_path("/".join(["d"] * 2000) + "/f.py")
+    with pytest.raises(ArchiveSafetyError, match="too deep or too long"):
+        safe_member_path("/".join(["d"] * 65))
+    with pytest.raises(ArchiveSafetyError, match="too deep or too long"):
+        safe_member_path("/".join(["x" * 200] * 6))
+    assert str(safe_member_path("/".join(["d"] * 64))).count("/") == 63

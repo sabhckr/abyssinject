@@ -31,6 +31,18 @@ _WINDOWS_RESERVED = {
     *(f"lpt{i}" for i in range(1, 10)),
 }  # fmt: skip
 _MAX_COMPONENT = 255
+# Enforced here rather than left to the host: macOS refuses long paths at ~1 KiB, Linux only
+# at 4 KiB, so without these an archive extracts on one platform and is refused on the other.
+_MAX_DEPTH = 64
+_MAX_PATH_BYTES = 1024
+
+
+def member_collision_key(member: PurePosixPath) -> str:
+    """Canonical caseless form of a member path: names that a case-insensitive or
+    normalising filesystem would treat as the same file map to the same key."""
+    return unicodedata.normalize(
+        "NFD", unicodedata.normalize("NFD", str(member)).casefold()
+    )
 
 
 def sanitize_filename(name: str, *, fallback: str = "artifact") -> str:
@@ -64,6 +76,10 @@ def safe_member_path(name: str) -> PurePosixPath:
     for part in parts:
         if len(part.encode("utf-8")) > _MAX_COMPONENT or not part.isprintable():
             raise ArchiveSafetyError("unsafe archive member name", details={"member": name})
+    if len(parts) > _MAX_DEPTH or len("/".join(parts).encode("utf-8")) > _MAX_PATH_BYTES:
+        raise ArchiveSafetyError(
+            "archive member path too deep or too long", details={"member": name[:200]}
+        )
     return PurePosixPath(*parts)
 
 
@@ -284,7 +300,7 @@ def _extract_zip(archive: Path, dest: Path, budget: _Budget) -> ExtractionReport
             if info.flag_bits & 0x1:
                 report.skipped.append({"member": info.filename, "reason": "encrypted"})
                 continue
-            key = str(member).casefold()
+            key = member_collision_key(member)
             if key in seen:
                 raise ArchiveSafetyError(
                     "duplicate archive member", details={"member": info.filename}
@@ -315,7 +331,7 @@ def _extract_tar(archive: Path, dest: Path, budget: _Budget) -> ExtractionReport
                     {"member": info.name, "reason": "not a regular file or directory"}
                 )
                 continue
-            key = str(member).casefold()
+            key = member_collision_key(member)
             if key in seen:
                 raise ArchiveSafetyError("duplicate archive member", details={"member": info.name})
             seen.add(key)
