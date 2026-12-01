@@ -1,5 +1,7 @@
 # AbyssInject
 
+[![CI](https://github.com/sabhckr/abyssinject/actions/workflows/ci.yml/badge.svg)](https://github.com/sabhckr/abyssinject/actions/workflows/ci.yml)
+
 Local-first, offline SQL injection **research and analysis** platform.
 
 AbyssInject analyses artifacts you already have — captured HTTP traffic, source
