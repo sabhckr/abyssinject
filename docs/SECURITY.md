@@ -116,8 +116,11 @@ switch fails the job, which can be resumed after release (`docs/ORCHESTRATION.md
   size limits before and while reading.
 * Archives (ZIP, TAR, gz/bz2/xz) are unpacked with limits on member count,
   per-member size, total size and compression ratio, enforced while streaming.
-  Absolute paths, `..` components, NUL bytes, duplicate (case-insensitive)
-  names, symlinks, hard links and device files are rejected or skipped.
+  Absolute paths, `..` components, NUL bytes, duplicate names (compared
+  case-insensitively after Unicode normalisation), members deeper than 64
+  levels or longer than 1 KiB, symlinks, hard links and device files are
+  rejected or skipped. These checks are made in code, not left to the host
+  filesystem, so an archive is accepted or refused the same way on every OS.
   Extracted files are mode 0600 and never executable.
 * Filenames are reduced to a single printable component (bidi overrides and
   control characters removed, reserved names replaced).
