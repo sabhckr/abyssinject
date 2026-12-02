@@ -1,8 +1,8 @@
 # Archive extraction relied on the host filesystem for two checks
 
-**Date:** 1 December 2026 · **Severity:** Low · **Fixed in:** `f0710e1` · **Affected:** `c3dd96e`
+**Date:** 1 December 2026 · **Severity:** Low · **Fixed in:** `8d65617` · **Affected:** `2e9bdc7`
 
-Found with AI assistance (Claude) while adding CI. Both issues were confirmed by tests that failed
+Found while adding CI. Both issues were confirmed by tests that failed
 on Linux before the fix.
 
 ## Summary
